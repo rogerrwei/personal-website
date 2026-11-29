@@ -404,7 +404,7 @@
   function slashCompute(root) {
     const LAYERS = 32;
     const GFLOP_PER_LAYER = 0.44;
-    const colors = ["#ff6b2c", "#ffb347", "#5ee0b8", "#4aa3ff"];
+    const colors = ["#d6ff00", "#f2f2f0", "#ff4d3a", "#b7b3aa"];
     const prompts = [
       "Each computer holds a slice of the model's layers. Every token walks through the slices in order, like a bucket brigade, so no single machine needs the whole model in memory.",
       "Loyal, smart, and fully convinced the mailman is a threat.",
