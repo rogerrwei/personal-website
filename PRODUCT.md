@@ -20,7 +20,7 @@ A personal site as a building of rooms. Each room has its own theme and its own 
 
 ## Positioning
 
-Six rooms, not one long scroll: Home (teal), Workshop (mint, serious projects with one page each), Stupid Little Things (orange junk drawer for small tools at `/things/<slug>/`), Listening (plum, live Spotify plus an album crate), Shelf (manila, books, quotes, future plan), Dogs (grass, Fiona and Walter, off-the-clock life). Number keys 0 to 5 jump between rooms. Not a blog, not a CMS. `/marvin`, `/lithium`, and `/group-four` redirect to their Workshop pages.
+Six rooms, not one long scroll: Home (teal), Workshop (mint, serious projects with one page each), Stupid Little Things (orange junk drawer for small tools at `/things/<slug>/`), Listening (plum, live Spotify plus recent listens and short Apple Music samples), Shelf (manila, books, quotes, future plan), Dogs (grass, Fiona and Walter, off-the-clock life). Number keys 0 to 5 jump between rooms. Not a blog, not a CMS. `/marvin`, `/lithium`, and `/group-four` redirect to their Workshop pages.
 
 ## Operating Context
 
@@ -29,7 +29,7 @@ Static files in this repo. Live site: https://iamroger.space. Marvin also has a 
 ## Capabilities and Constraints
 
 - Every Workshop project page has a semi-usable, clearly labeled demo: a scripted Marvin voice console, a Lithium menu bar with an accelerated clock, Group Four tab grouping, and a SlashCompute LAN that re-splits layers. Demos are simulations, not the real software.
-- Now playing: the dock, home card, and listening-room turntable read `js/config.js` `nowPlayingUrl`. With no worker configured, they show an album from the crate.
+- Now playing: the dock, home card, and listening-room turntable read `js/config.js` `nowPlayingUrl`. The Listening room also lists recent Spotify tracks and links a ~30s Apple/iTunes preview when one exists. With no worker configured, the home card falls back to albums from `data/albums.json`.
 - Stupid Little Things renders from `data/things.json`; a new tool is a folder plus one JSON entry (see `things/README.md`). Tools there do not need to match the site theme.
 - Photo frames stay empty and labeled until a file exists at the `data-photo` path (`assets/fiona.jpg`, `assets/walter.jpg`).
 - No backend beyond the Spotify worker, no contact form, no analytics.

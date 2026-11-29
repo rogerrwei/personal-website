@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Listening room · Roger Wei</title>
-    <meta name="description" content="What's on Spotify right now, plus a crate of nine albums I keep putting back on." />
+    <meta name="description" content="What's on Spotify right now, recent listens, and a short Apple Music sample when one exists." />
     <meta name="theme-color" content="#2a0f2e" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
@@ -24,7 +24,7 @@
     <main id="main" class="room">
       <header class="room-head">
         <h1 class="room-title"><span class="num">03</span>Listening room</h1>
-        <p class="room-sub">What's on Spotify, and a crate of albums I keep putting back on. Nu-metal to alt rock, some EDM and cross-pop.</p>
+        <p class="room-sub">What’s on Spotify, and what I played lately. Nu-metal to alt rock, some EDM and cross-pop.</p>
       </header>
 
       <div class="listen-grid">
@@ -45,44 +45,28 @@
             <span class="deck-knobs"><b></b><i></i></span>
           </div>
           <div class="deck-text">
-            <h2 class="deck-title" id="deck-title" data-deck-title>In Rainbows</h2>
-            <p class="deck-artist" data-deck-artist>Radiohead</p>
+            <h2 class="deck-title" id="deck-title" data-deck-title>Waiting on Spotify</h2>
+            <p class="deck-artist" data-deck-artist></p>
             <div class="deck-meter" data-np="meter" hidden><span data-np="progress"></span></div>
-            <p class="deck-label" data-deck-label>From the crate</p>
+            <p class="deck-label" data-deck-label>Nothing yet</p>
             <p class="deck-links">
+              <button type="button" class="btn is-fill" data-deck-preview hidden>Play 30s sample</button>
               <a data-deck-open href="https://open.spotify.com" hidden>Open in Spotify</a>
-              <button type="button" data-deck-live hidden>Back to what's on Spotify</button>
+              <a data-deck-apple href="https://music.apple.com" hidden>Apple Music</a>
             </p>
           </div>
         </section>
 
-        <section class="crate-wrap" aria-labelledby="crate-title">
-          <h2 class="sr-only" id="crate-title">The crate</h2>
-          <div class="crate" data-crate tabindex="0" role="group" aria-roledescription="carousel" aria-label="Album crate. Use the left and right arrow keys to flip.">
-            <ul class="crate-sleeves" aria-hidden="true"></ul>
-            <div class="crate-box" aria-hidden="true"></div>
-          </div>
-          <p class="crate-caption" data-crate-caption aria-live="polite">The crate</p>
-          <div class="crate-controls">
-            <button type="button" class="crate-step" data-crate-prev aria-label="Previous album">←</button>
-            <button type="button" class="btn is-fill" data-crate-play>Put it on the turntable</button>
-            <button type="button" class="crate-step" data-crate-next aria-label="Next album">→</button>
-          </div>
-          <p class="crate-hint">Drag, swipe, or use the arrow keys.</p>
+        <section class="recent-wrap" aria-labelledby="recent-title">
+          <h2 id="recent-title">Recently played</h2>
+          <p class="recent-note">From Spotify. Hit play for a short Apple Music sample when one exists.</p>
+          <ol class="recent" data-recent aria-live="polite">
+            <li class="recent-empty">Loading recent listens…</li>
+          </ol>
         </section>
       </div>
 
-      <section class="crate-all" aria-labelledby="crate-all-title">
-        <h2 id="crate-all-title">Everything in the crate</h2>
-        <p>Nine albums. Click one to pull it up.</p>
-        <ul class="crate-index" data-crate-index></ul>
-      </section>
-
-      <div class="drifters" aria-hidden="true">
-        <a class="drifter is-wide-only" href="/listening/#in-utero" tabindex="-1" style="--x: 90%; --y: 4%; --r: 7deg; --s: 6rem; --depth: 1.2">
-          <img src="/assets/albums/in-utero.webp" alt="" width="600" height="600" loading="lazy" />
-        </a>
-      </div>
+      <audio data-preview-audio preload="none"></audio>
     </main>
 
     <nav class="dock" aria-label="Rooms">

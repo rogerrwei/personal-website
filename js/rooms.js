@@ -86,186 +86,201 @@
     });
   }
 
-  /* Listening: the turntable follows Spotify unless a crate album is put on */
+  /* Listening: turntable follows Spotify; recent list + Apple/iTunes samples */
+
+  var previewAudio = document.querySelector("[data-preview-audio]");
+  var previewBtn = null;
+
+  function stopPreview() {
+    if (!previewAudio) return;
+    previewAudio.pause();
+    previewAudio.removeAttribute("src");
+    previewAudio.load();
+    if (previewBtn) {
+      previewBtn.textContent = previewBtn.getAttribute("data-idle") || "Play 30s sample";
+      previewBtn = null;
+    }
+  }
+
+  function togglePreview(btn, url) {
+    if (!previewAudio || !url) return;
+    if (previewBtn === btn && !previewAudio.paused) {
+      stopPreview();
+      return;
+    }
+    stopPreview();
+    previewBtn = btn;
+    btn.setAttribute("data-idle", btn.textContent);
+    btn.textContent = "Stop sample";
+    previewAudio.src = url;
+    previewAudio.play().catch(stopPreview);
+  }
+
+  if (previewAudio) {
+    previewAudio.addEventListener("ended", stopPreview);
+  }
 
   var deck = document.querySelector("[data-deck]");
   if (deck) {
-    var live = null;
-    var manual = null;
     var dLabel = deck.querySelector("[data-deck-label]");
     var dTitle = deck.querySelector("[data-deck-title]");
     var dArtist = deck.querySelector("[data-deck-artist]");
     var dArt = deck.querySelector("[data-deck-art]");
     var dOpen = deck.querySelector("[data-deck-open]");
-    var dLive = deck.querySelector("[data-deck-live]");
+    var dApple = deck.querySelector("[data-deck-apple]");
+    var dPreview = deck.querySelector("[data-deck-preview]");
 
-    var paintDeck = function () {
-      var s = null;
-      if (manual) {
-        s = { label: "On the turntable, from the crate", title: manual.title, artist: manual.artist + " · " + manual.year, art: manual.art, url: "", spin: true };
-      } else if (live) {
-        var extra = live.album && live.album !== live.title ? " · " + live.album : "";
-        s = { label: live.label, title: live.title, artist: live.artist + extra, art: live.art, url: live.url, spin: live.mode !== "recent" };
+    var paintDeck = function (live) {
+      if (!live || !live.title) return;
+      var extra = live.album && live.album !== live.title ? " · " + live.album : "";
+      dLabel.textContent = live.label || (live.isPlaying ? "Playing on Spotify now" : "Last played on Spotify");
+      dTitle.textContent = live.title;
+      dArtist.textContent = (live.artist || "") + extra;
+      if (live.art && dArt.getAttribute("src") !== live.art) dArt.setAttribute("src", live.art);
+      dOpen.hidden = !live.url;
+      if (live.url) dOpen.href = live.url;
+      if (dApple) {
+        dApple.hidden = !live.appleUrl;
+        if (live.appleUrl) dApple.href = live.appleUrl;
       }
-      if (!s) return;
-      dLabel.textContent = s.label;
-      dTitle.textContent = s.title;
-      dArtist.textContent = s.artist;
-      if (s.art && dArt.getAttribute("src") !== s.art) dArt.setAttribute("src", s.art);
-      dOpen.hidden = !s.url;
-      if (s.url) dOpen.href = s.url;
-      dLive.hidden = !(manual && live && live.mode !== "crate");
-      deck.classList.toggle("is-spinning", s.spin);
-      deck.classList.toggle("is-manual", !!manual);
+      if (dPreview) {
+        dPreview.hidden = !live.previewUrl;
+        dPreview.onclick = live.previewUrl
+          ? function () {
+              togglePreview(dPreview, live.previewUrl);
+            }
+          : null;
+      }
+      deck.classList.toggle("is-spinning", live.mode === "playing" || !!live.isPlaying);
+
+      if (!live.previewUrl && live.mode !== "crate") {
+        fillAppleSample(live).then(function () {
+          if (dPreview && live.previewUrl) {
+            dPreview.hidden = false;
+            dPreview.onclick = function () {
+              togglePreview(dPreview, live.previewUrl);
+            };
+          }
+          if (dApple && live.appleUrl) {
+            dApple.hidden = false;
+            dApple.href = live.appleUrl;
+          }
+        });
+      }
     };
 
     document.addEventListener("np:update", function (e) {
-      live = e.detail;
-      paintDeck();
+      paintDeck(e.detail);
     });
-    if (window.siteNowPlaying && window.siteNowPlaying()) {
-      live = window.siteNowPlaying();
-      paintDeck();
-    }
-    window.deckPlay = function (album) {
-      manual = album;
-      paintDeck();
-      var r = deck.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > window.innerHeight * 0.6) deck.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
-    };
-    dLive.addEventListener("click", function () {
-      manual = null;
-      paintDeck();
+    if (window.siteNowPlaying && window.siteNowPlaying()) paintDeck(window.siteNowPlaying());
+  }
+
+  function itunesLookup(title, artist) {
+    var term = encodeURIComponent([artist, title].filter(Boolean).join(" "));
+    return fetch("https://itunes.apple.com/search?term=" + term + "&media=music&entity=song&limit=5")
+      .then(function (r) {
+        return r.ok ? r.json() : { results: [] };
+      })
+      .then(function (data) {
+        var results = data.results || [];
+        var wantT = (title || "").toLowerCase();
+        var wantA = (artist || "").toLowerCase();
+        var best = results[0] || null;
+        for (var i = 0; i < results.length; i++) {
+          var r = results[i];
+          var t = (r.trackName || "").toLowerCase();
+          var a = (r.artistName || "").toLowerCase();
+          if (t === wantT && (!wantA || a.indexOf(wantA) !== -1 || wantA.indexOf(a) !== -1)) {
+            best = r;
+            break;
+          }
+        }
+        return {
+          previewUrl: (best && best.previewUrl) || "",
+          appleUrl: (best && best.trackViewUrl) || ""
+        };
+      })
+      .catch(function () {
+        return { previewUrl: "", appleUrl: "" };
+      });
+  }
+
+  function fillAppleSample(track) {
+    if (!track || !track.title || track.previewUrl) return Promise.resolve(track);
+    return itunesLookup(track.title, track.artist).then(function (sample) {
+      track.previewUrl = sample.previewUrl;
+      track.appleUrl = sample.appleUrl;
+      return track;
     });
   }
 
-  /* Listening: the crate */
-
-  var crate = document.querySelector("[data-crate]");
-  if (crate) {
-    var sleeveList = crate.querySelector(".crate-sleeves");
-    var caption = document.querySelector("[data-crate-caption]");
-    var prev = document.querySelector("[data-crate-prev]");
-    var next = document.querySelector("[data-crate-next]");
-    var albums = [];
-    var current = 0;
-
-    var index = document.querySelector("[data-crate-index]");
-    var play = document.querySelector("[data-crate-play]");
-
-    var show = function (i, announce) {
-      if (!albums.length) return;
-      current = (i + albums.length) % albums.length;
-      var items = sleeveList.children;
-      for (var k = 0; k < items.length; k++) {
-        var off = k - current;
-        var near = Math.max(-4, Math.min(4, off));
-        items[k].style.setProperty("--off", near);
-        items[k].style.setProperty("--dist", Math.abs(near));
-        items[k].classList.toggle("is-up", off === 0);
-        items[k].classList.toggle("is-far", Math.abs(off) > 3);
+  var recentList = document.querySelector("[data-recent]");
+  if (recentList) {
+    var paintRecent = function (tracks) {
+      recentList.textContent = "";
+      if (!tracks || !tracks.length) {
+        recentList.appendChild(el("li", "recent-empty", "No recent listens yet."));
+        return;
       }
-      if (index) {
-        var picks = index.querySelectorAll("button");
-        for (var p = 0; p < picks.length; p++) picks[p].setAttribute("aria-pressed", p === current ? "true" : "false");
-      }
-      var a = albums[current];
-      if (caption) caption.textContent = a.title + " · " + a.artist + " · " + a.year;
-      if (announce !== false && history.replaceState) history.replaceState(null, "", "#" + a.slug);
-    };
-
-    window.siteAlbums().then(function (list) {
-      albums = list;
-      sleeveList.textContent = "";
-      list.forEach(function (a, i) {
-        var li = el("li", "sleeve");
-        li.id = a.slug;
-        var img = el("img");
-        img.src = a.art;
-        img.alt = "";
-        img.width = 600;
-        img.height = 600;
-        img.draggable = false;
-        li.appendChild(img);
-        li.addEventListener("click", function () {
-          if (!moved) show(i);
+      tracks.forEach(function (t) {
+        var li = el("li", "recent-item");
+        var art = el("img", "recent-art");
+        art.src = t.art || "";
+        art.alt = "";
+        art.width = 64;
+        art.height = 64;
+        art.loading = "lazy";
+        var body = el("div", "recent-body");
+        body.appendChild(el("strong", null, t.title || "Untitled"));
+        body.appendChild(el("span", null, t.artist || ""));
+        if (t.album) body.appendChild(el("em", null, t.album));
+        var actions = el("div", "recent-actions");
+        var play = el("button", "recent-play", "Play sample");
+        play.type = "button";
+        play.hidden = !t.previewUrl;
+        play.addEventListener("click", function () {
+          togglePreview(play, t.previewUrl);
         });
-        sleeveList.appendChild(li);
+        actions.appendChild(play);
+        if (t.url) {
+          var spot = el("a", null, "Spotify");
+          spot.href = t.url;
+          spot.rel = "noopener";
+          actions.appendChild(spot);
+        }
+        var apple = el("a", null, "Apple");
+        apple.hidden = !t.appleUrl;
+        if (t.appleUrl) apple.href = t.appleUrl;
+        apple.rel = "noopener";
+        actions.appendChild(apple);
+        li.appendChild(art);
+        li.appendChild(body);
+        li.appendChild(actions);
+        recentList.appendChild(li);
 
-        if (index) {
-          var item = el("li");
-          var b = el("button", "crate-pick");
-          b.type = "button";
-          var thumb = el("img");
-          thumb.src = a.art;
-          thumb.alt = "";
-          thumb.width = 120;
-          thumb.height = 120;
-          thumb.loading = "lazy";
-          b.appendChild(thumb);
-          b.appendChild(el("span", null, a.title));
-          b.appendChild(el("small", null, a.artist));
-          b.addEventListener("click", function () {
-            show(i);
+        if (!t.previewUrl) {
+          fillAppleSample(t).then(function () {
+            if (t.previewUrl) {
+              play.hidden = false;
+            }
+            if (t.appleUrl) {
+              apple.hidden = false;
+              apple.href = t.appleUrl;
+            }
           });
-          item.appendChild(b);
-          index.appendChild(item);
         }
       });
-      var start = 0;
-      var hash = location.hash.replace("#", "");
-      list.forEach(function (a, i) {
-        if (a.slug === hash) start = i;
-      });
-      show(start, false);
-    });
+    };
 
-    if (prev)
-      prev.addEventListener("click", function () {
-        show(current - 1);
-      });
-    if (next)
-      next.addEventListener("click", function () {
-        show(current + 1);
-      });
-    window.addEventListener("hashchange", function () {
-      var slug = location.hash.replace("#", "");
-      albums.forEach(function (a, i) {
-        if (a.slug === slug) show(i, false);
-      });
+    document.addEventListener("np:update", function (e) {
+      if (e.detail && e.detail.recent) paintRecent(e.detail.recent);
+      else if (e.detail && e.detail.mode === "crate") paintRecent([]);
     });
-    if (play)
-      play.addEventListener("click", function () {
-        if (albums.length && window.deckPlay) window.deckPlay(albums[current]);
-      });
-    crate.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") {
-        show(current + 1);
-        e.preventDefault();
-      } else if (e.key === "ArrowLeft") {
-        show(current - 1);
-        e.preventDefault();
-      }
-    });
-
-    var startX = null;
-    var moved = 0;
-    crate.addEventListener("pointerdown", function (e) {
-      startX = e.clientX;
-      moved = 0;
-    });
-    window.addEventListener("pointermove", function (e) {
-      if (startX == null) return;
-      var dx = e.clientX - startX;
-      if (Math.abs(dx) > 60) {
-        show(current + (dx < 0 ? 1 : -1));
-        startX = e.clientX;
-        moved++;
-      }
-    });
-    window.addEventListener("pointerup", function () {
-      startX = null;
-    });
+    if (window.siteNowPlaying && window.siteNowPlaying()) {
+      var cur = window.siteNowPlaying();
+      if (cur.recent) paintRecent(cur.recent);
+      else if (cur.mode === "crate") paintRecent([]);
+    }
   }
 
   /* Shelf: typed quotes */

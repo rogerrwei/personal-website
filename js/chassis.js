@@ -262,6 +262,9 @@
           album: d.album || "",
           art: d.art || "",
           url: d.url || "",
+          previewUrl: d.previewUrl || "",
+          appleUrl: d.appleUrl || "",
+          recent: d.recent || [],
           progressMs: d.progressMs || 0,
           durationMs: d.durationMs || 0
         });

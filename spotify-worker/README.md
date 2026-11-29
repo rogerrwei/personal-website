@@ -2,7 +2,7 @@
 
 A small Cloudflare **Pages** Function that tells the site what's playing on Spotify. The live URL is `https://iamroger-now-playing.pages.dev/now-playing` (Pages, not `workers.dev`, because some ISPs like Xfinity hijack `*.workers.dev` DNS).
 
-The site polls that endpoint every 20 seconds and shows the result in the dock, on the home page, and on the turntable. When nothing is playing it returns the last track played. Until it's set up, the site shows albums from the crate instead.
+The site polls that endpoint every 20 seconds and shows the result in the dock, on the home page, and on the Listening turntable. When nothing is playing it returns the last track played, plus up to 12 recent listens. It also tries to attach a free ~30s Apple/iTunes `previewUrl` (and Music link); the browser fills those in if Cloudflare cannot reach Apple. Until it's set up, the home card falls back to albums from `data/albums.json`.
 
 There is also a classic Worker in `worker.js` (`now-playing.iamroger.workers.dev`) kept as a backup.
 
@@ -16,8 +16,11 @@ Response:
   "album": "In Rainbows",
   "art": "https://i.scdn.co/image/…",
   "url": "https://open.spotify.com/track/…",
+  "previewUrl": "https://audio-ssl.itunes.apple.com/…",
+  "appleUrl": "https://music.apple.com/…",
   "progressMs": 81234,
-  "durationMs": 318186
+  "durationMs": 318186,
+  "recent": [{ "title": "…", "artist": "…", "previewUrl": "…", "appleUrl": "…" }]
 }
 ```
 
