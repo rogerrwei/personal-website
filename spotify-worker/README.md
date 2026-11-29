@@ -1,6 +1,10 @@
-# now-playing worker
+# now-playing
 
-A Cloudflare Worker that tells the site what's playing on Spotify. The site polls `GET /now-playing` every 20 seconds and shows the result in the dock, on the home page, and on the turntable in the listening room. When nothing is playing it returns the last track played. Until it's set up, the site shows albums from the crate instead.
+A small Cloudflare **Pages** Function that tells the site what's playing on Spotify. The live URL is `https://iamroger-now-playing.pages.dev/now-playing` (Pages, not `workers.dev`, because some ISPs like Xfinity hijack `*.workers.dev` DNS).
+
+The site polls that endpoint every 20 seconds and shows the result in the dock, on the home page, and on the turntable. When nothing is playing it returns the last track played. Until it's set up, the site shows albums from the crate instead.
+
+There is also a classic Worker in `worker.js` (`now-playing.iamroger.workers.dev`) kept as a backup.
 
 Response:
 
@@ -31,28 +35,28 @@ You need Node 18 or newer and a free Cloudflare account.
 
    Open the URL it prints, approve, and copy the refresh token from the terminal.
 
-3. **Deploy the worker.**
+3. **Deploy the Pages Function.**
 
    ```bash
    npx wrangler login
-   npx wrangler secret put SPOTIFY_CLIENT_ID
-   npx wrangler secret put SPOTIFY_CLIENT_SECRET
-   npx wrangler secret put SPOTIFY_REFRESH_TOKEN
-   npx wrangler deploy
+   npx wrangler pages project create iamroger-now-playing --production-branch main
+   printf '%s' "$SPOTIFY_CLIENT_ID" | npx wrangler pages secret put SPOTIFY_CLIENT_ID --project-name=iamroger-now-playing
+   printf '%s' "$SPOTIFY_CLIENT_SECRET" | npx wrangler pages secret put SPOTIFY_CLIENT_SECRET --project-name=iamroger-now-playing
+   printf '%s' "$SPOTIFY_REFRESH_TOKEN" | npx wrangler pages secret put SPOTIFY_REFRESH_TOKEN --project-name=iamroger-now-playing
+   npx wrangler pages deploy public --project-name=iamroger-now-playing
    ```
-
-   Wrangler prints the worker's address, something like `https://now-playing.<you>.workers.dev`.
 
 4. **Point the site at it.** In `js/config.js`, set:
 
    ```js
-   nowPlayingUrl: "https://now-playing.<you>.workers.dev/now-playing",
+   nowPlayingUrl: "https://iamroger-now-playing.pages.dev/now-playing",
    ```
 
    Commit and push.
 
 ## Notes
 
-- Only the sites in `ALLOWED_ORIGINS` (in `wrangler.toml`) can read the response from a browser. Add any new domain there.
+- Allowed browser origins are listed in `functions/now-playing.js` (and optionally as `ALLOWED_ORIGINS`).
 - Responses are cached for 15 seconds, so Spotify gets at most four requests a minute no matter how many people are on the site.
-- Test it with `curl https://now-playing.<you>.workers.dev/now-playing`.
+- Test it with `curl https://iamroger-now-playing.pages.dev/now-playing`.
+- Optional: in Namecheap, CNAME `now-playing` → `iamroger-now-playing.pages.dev`, then add that custom domain in the Pages dashboard and switch `nowPlayingUrl` to `https://now-playing.iamroger.space/now-playing`.

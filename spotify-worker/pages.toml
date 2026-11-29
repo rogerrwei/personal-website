@@ -1,0 +1,10 @@
+# Cloudflare Pages project for the Spotify proxy.
+# Deploy: npx wrangler pages deploy public --project-name=iamroger-now-playing
+# Secrets: SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN
+#          (wrangler pages secret put <NAME> --project-name=iamroger-now-playing)
+
+name = "iamroger-now-playing"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://iamroger.space,https://www.iamroger.space,http://localhost:8080,http://127.0.0.1:8080"
