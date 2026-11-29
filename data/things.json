@@ -5,7 +5,7 @@
       "slug": "rollover-todos",
       "title": "Rollover Todos",
       "kind": "Obsidian plugin",
-      "blurb": "Copies yesterday's unfinished todos into today's matching checkbox categories, instead of dumping them at the bottom.",
+      "blurb": "Takes yesterday's unfinished todos and drops them into today's matching checkbox categories. Doesn't dump them at the bottom.",
       "url": "https://github.com/RizzyRoger/Obsidian-Tweaks",
       "preview": "todos"
     },

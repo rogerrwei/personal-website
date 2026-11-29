@@ -1,6 +1,6 @@
 # Stupid Little Things
 
-The junk drawer at `/things/`. Small tools, widgets, mini-sites and plugins that don't need a full Workshop page.
+Junk drawer at `/things/`. Small tools, widgets, mini-sites, and plugins that don't need a Workshop page.
 
 ## Add a thing
 

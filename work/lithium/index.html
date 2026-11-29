@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lithium · Workshop · Roger Wei</title>
-    <meta name="description" content="Lithium is a macOS menu bar app that puts a daily time limit on any website. Try the demo." />
+    <meta name="description" content="Lithium: a macOS menu bar app that caps how long you can spend on a website each day." />
     <meta name="theme-color" content="#cff5e1" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
@@ -27,12 +27,12 @@
             </ol>
           </nav>
           <h1 class="room-title project-title">Lithium</h1>
-          <p class="project-lede">A macOS menu bar app that puts a daily time limit on any website.</p>
+          <p class="project-lede">Daily time limits on websites, from the Mac menu bar.</p>
           <p>
-            A personal tool I think might be able to benefit more people. Give each site a daily allowance, or ban it for the
-            day, and Lithium enforces it from the top bar of your Mac.
+            A personal tool I think might be able to benefit more people. You give each site a daily allowance (or ban it for
+            the day), and Lithium enforces it from the top of your screen.
           </p>
-          <p>Time only counts on the tab you're actually looking at, so a YouTube tab buried in the background costs nothing.</p>
+          <p>Only the tab you're looking at counts. A YouTube tab in the background doesn't burn minutes.</p>
           <div class="project-actions">
             <a class="btn is-fill" href="https://github.com/RizzyRoger/Lithium">View on GitHub</a>
             <a class="btn" href="#lithium-how">How blocking works</a>
@@ -70,17 +70,17 @@
               </div>
             </div>
           </div>
-          <p class="stage-note">Pick a site to open it. The timer only runs on the site you have open, just like the real app.</p>
+          <p class="stage-note">Click a site to open it. Timer only runs while that site is open, same as the real app.</p>
         </section>
       </div>
 
       <section class="project-more" id="lithium-how" aria-labelledby="lithium-how-title">
         <h2 id="lithium-how-title">How blocking works</h2>
         <ul class="facts">
-          <li><b>A redirect layer.</b> Once a second, Lithium checks the active tab in your frontmost browser. If that site is out of time, the tab gets sent to a “Site Blocked for the day” page.</li>
-          <li><b>An optional hard block.</b> For the days you don't trust yourself, Lithium can also write the site into <code>/etc/hosts</code>, so it won't load at all.</li>
-          <li><b>Only the tab you're looking at counts.</b> Background tabs and other windows don't burn your minutes.</li>
-          <li><b>Build it yourself.</b> Clone the repo and run <code>./Scripts/build-app.sh</code>. Lithium shows up in your menu bar.</li>
+          <li>Once a second it checks the active tab in your frontmost browser. Out of time → that tab goes to a “Site Blocked for the day” page.</li>
+          <li>Optional hard block: it can write the site into <code>/etc/hosts</code> so it won't load at all.</li>
+          <li>Background tabs and other windows don't burn your minutes.</li>
+          <li>Clone the repo and run <code>./Scripts/build-app.sh</code>. It shows up in the menu bar.</li>
         </ul>
       </section>
 

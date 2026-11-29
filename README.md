@@ -1,6 +1,6 @@
 # Roger Wei
 
-Static personal site built as six rooms (Home, Workshop, Stupid Little Things, Listening, Shelf, Dogs), each with its own theme, joined by one dock. Number keys 0 to 5 jump between rooms.
+Personal site as six rooms (Home, Workshop, Stupid Little Things, Listening, Shelf, Dogs). Each room has its own theme. One dock joins them. Press 0–5 to jump.
 
 Live: [https://iamroger.space](https://iamroger.space)
 
