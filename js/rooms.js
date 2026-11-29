@@ -86,11 +86,11 @@
     });
   }
 
-  /* Listening: turntable + five recent; click platter to play/stop sample */
+  /* Listening: Spotify on the deck; recent listens in the crate; turntable plays sample */
 
   var previewAudio = document.querySelector("[data-preview-audio]");
   var deck = document.querySelector("[data-deck]");
-  var recentList = document.querySelector("[data-recent]");
+  var crate = document.querySelector("[data-crate]");
   var deckTrack = null;
   var liveSpotify = null;
   var manualPick = false;
@@ -154,8 +154,8 @@
         playBtn.setAttribute("aria-pressed", "false");
         playBtn.setAttribute(
           "aria-label",
-          deckTrack && deckTrack.previewUrl
-            ? "Play a short sample of " + (deckTrack.title || "this track")
+          deckTrack && deckTrack.title
+            ? "Play a short sample of " + deckTrack.title
             : "Play or stop a short sample"
         );
       }
@@ -168,6 +168,7 @@
     var liveSpin =
       !manualPick && liveSpotify && (liveSpotify.mode === "playing" || liveSpotify.isPlaying);
     deck.classList.toggle("is-spinning", samplePlaying || !!liveSpin);
+    deck.classList.toggle("is-manual", !!manualPick);
   }
 
   function paintDeck(track, opts) {
@@ -183,7 +184,7 @@
     if (dLabel) {
       dLabel.textContent =
         track.label ||
-        (opts.fromRecent
+        (opts.fromCrate
           ? "From recent listens"
           : track.isPlaying
             ? "Playing on Spotify now"
@@ -196,10 +197,7 @@
     }
     if (playBtn) {
       playBtn.disabled = false;
-      playBtn.setAttribute(
-        "aria-label",
-        "Play a short sample of " + (track.title || "this track")
-      );
+      playBtn.setAttribute("aria-label", "Play a short sample of " + (track.title || "this track"));
     }
     syncDeckSpin();
     if (!track.previewUrl && track.mode !== "crate") {
@@ -217,7 +215,8 @@
     }
   }
 
-  function selectRecent(track) {
+  function putOnTurntable(track) {
+    if (!track || !track.title) return;
     stopSample();
     manualPick = true;
     paintDeck(
@@ -232,12 +231,11 @@
         label: "From recent listens",
         isPlaying: false
       },
-      { fromRecent: true }
+      { fromCrate: true }
     );
-    if (recentList) {
-      recentList.querySelectorAll(".recent-item").forEach(function (li) {
-        li.classList.toggle("is-selected", li._track === track);
-      });
+    var r = deck.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight * 0.6) {
+      deck.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
     }
   }
 
@@ -257,10 +255,7 @@
       var playBtn = deck.querySelector("[data-deck-play]");
       if (playBtn) {
         playBtn.setAttribute("aria-pressed", "true");
-        playBtn.setAttribute(
-          "aria-label",
-          "Stop sample of " + (deckTrack.title || "this track")
-        );
+        playBtn.setAttribute("aria-label", "Stop sample of " + (deckTrack.title || "this track"));
       }
     };
     if (deckTrack.previewUrl) play();
@@ -271,9 +266,7 @@
     }
   }
 
-  if (previewAudio) {
-    previewAudio.addEventListener("ended", stopSample);
-  }
+  if (previewAudio) previewAudio.addEventListener("ended", stopSample);
 
   if (deck) {
     var playBtn = deck.querySelector("[data-deck-play]");
@@ -291,11 +284,6 @@
         !!prev.isPlaying !== !!live.isPlaying;
       if (!manualPick || (liveChanged && live.isPlaying)) {
         manualPick = false;
-        if (recentList) {
-          recentList.querySelectorAll(".recent-item.is-selected").forEach(function (li) {
-            li.classList.remove("is-selected");
-          });
-        }
         if (!samplePlaying) paintDeck(live);
         else {
           deckTrack = live;
@@ -311,61 +299,119 @@
     }
   }
 
-  if (recentList) {
-    var paintRecent = function (tracks) {
-      recentList.textContent = "";
-      if (!tracks || !tracks.length) {
-        recentList.appendChild(el("li", "recent-empty", "No recent listens yet."));
+  if (crate) {
+    var sleeveList = crate.querySelector(".crate-sleeves");
+    var caption = document.querySelector("[data-crate-caption]");
+    var prevBtn = document.querySelector("[data-crate-prev]");
+    var nextBtn = document.querySelector("[data-crate-next]");
+    var tracks = [];
+    var current = 0;
+    var moved = 0;
+    var startX = null;
+    var builtKey = "";
+
+    var show = function (i) {
+      if (!tracks.length) return;
+      current = (i + tracks.length) % tracks.length;
+      var items = sleeveList.children;
+      for (var k = 0; k < items.length; k++) {
+        var off = k - current;
+        var near = Math.max(-4, Math.min(4, off));
+        items[k].style.setProperty("--off", near);
+        items[k].style.setProperty("--dist", Math.abs(near));
+        items[k].classList.toggle("is-up", off === 0);
+        items[k].classList.toggle("is-far", Math.abs(off) > 3);
+      }
+      var t = tracks[current];
+      if (caption) {
+        caption.textContent = t.title + (t.artist ? " · " + t.artist : "");
+      }
+    };
+
+    var buildCrate = function (list) {
+      tracks = (list || []).slice(0, 5);
+      var key = tracks
+        .map(function (t) {
+          return (t.title || "") + "|" + (t.artist || "") + "|" + (t.art || "");
+        })
+        .join(";");
+      if (key === builtKey) {
+        if (tracks.length) show(current);
         return;
       }
-      tracks.slice(0, 5).forEach(function (t) {
-        var li = el("li", "recent-item");
-        li._track = t;
-        li.tabIndex = 0;
-        li.setAttribute("role", "button");
-        li.setAttribute("aria-label", "Put " + (t.title || "track") + " on the turntable");
-        if (
-          manualPick &&
-          deckTrack &&
-          deckTrack.title === t.title &&
-          deckTrack.artist === t.artist
-        ) {
-          li.classList.add("is-selected");
-        }
-        var art = el("img", "recent-art");
-        art.src = t.art || "";
-        art.alt = "";
-        art.width = 64;
-        art.height = 64;
-        art.loading = "lazy";
-        var body = el("div", "recent-body");
-        body.appendChild(el("strong", null, t.title || "Untitled"));
-        body.appendChild(el("span", null, t.artist || ""));
-        if (t.album) body.appendChild(el("em", null, t.album));
-        li.appendChild(art);
-        li.appendChild(body);
+      builtKey = key;
+      sleeveList.textContent = "";
+      if (!tracks.length) {
+        if (caption) caption.textContent = "No recent listens yet.";
+        return;
+      }
+      tracks.forEach(function (t, i) {
+        var li = el("li", "sleeve");
+        var img = el("img");
+        img.src = t.art || "";
+        img.alt = "";
+        img.width = 600;
+        img.height = 600;
+        img.draggable = false;
+        li.appendChild(img);
         li.addEventListener("click", function () {
-          selectRecent(t);
+          if (moved) return;
+          show(i);
+          putOnTurntable(tracks[i]);
         });
-        li.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            selectRecent(t);
-          }
-        });
-        recentList.appendChild(li);
+        sleeveList.appendChild(li);
       });
+      current = Math.min(current, tracks.length - 1);
+      show(current);
     };
 
     document.addEventListener("np:update", function (e) {
-      if (e.detail && e.detail.recent) paintRecent(e.detail.recent);
-      else if (e.detail && e.detail.mode === "crate") paintRecent([]);
+      if (e.detail && e.detail.recent) buildCrate(e.detail.recent);
+      else if (e.detail && e.detail.mode === "crate") buildCrate([]);
     });
     if (window.siteNowPlaying && window.siteNowPlaying()) {
       var cur = window.siteNowPlaying();
-      if (cur.recent) paintRecent(cur.recent);
-      else if (cur.mode === "crate") paintRecent([]);
+      if (cur.recent) buildCrate(cur.recent);
+      else if (cur.mode === "crate") buildCrate([]);
     }
+
+    if (prevBtn)
+      prevBtn.addEventListener("click", function () {
+        show(current - 1);
+      });
+    if (nextBtn)
+      nextBtn.addEventListener("click", function () {
+        show(current + 1);
+      });
+    crate.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") {
+        show(current + 1);
+        e.preventDefault();
+      } else if (e.key === "ArrowLeft") {
+        show(current - 1);
+        e.preventDefault();
+      } else if (e.key === "Enter" || e.key === " ") {
+        if (tracks[current]) putOnTurntable(tracks[current]);
+        e.preventDefault();
+      }
+    });
+
+    crate.addEventListener("pointerdown", function (e) {
+      startX = e.clientX;
+      moved = 0;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (startX == null) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 60) {
+        show(current + (dx < 0 ? 1 : -1));
+        startX = e.clientX;
+        moved++;
+      }
+    });
+    window.addEventListener("pointerup", function () {
+      startX = null;
+    });
   }
 
   /* Shelf: typed quotes */

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Listening room · Roger Wei</title>
-    <meta name="description" content="What's on Spotify right now, recent listens, and a short sample on the turntable." />
+    <meta name="description" content="What's on Spotify right now, and a crate of recent listens. Click the turntable for a short sample." />
     <meta name="theme-color" content="#2a0f2e" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
@@ -52,11 +52,25 @@
           </div>
         </section>
 
-        <section class="recent-wrap" aria-labelledby="recent-title">
-          <h2 id="recent-title">Recently played</h2>
-          <ol class="recent" data-recent aria-live="polite">
-            <li class="recent-empty">Loading recent listens…</li>
-          </ol>
+        <section class="crate-wrap" aria-labelledby="crate-title">
+          <h2 id="crate-title">Recently played</h2>
+          <p class="crate-caption" data-crate-caption aria-live="polite">Loading recent listens…</p>
+          <div
+            class="crate"
+            data-crate
+            tabindex="0"
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Recent listens crate. Use the left and right arrow keys to flip. Click a sleeve to put it on the turntable."
+          >
+            <ul class="crate-sleeves" aria-hidden="true"></ul>
+            <div class="crate-box" aria-hidden="true"></div>
+          </div>
+          <div class="crate-controls">
+            <button type="button" class="crate-step" data-crate-prev aria-label="Previous track">←</button>
+            <button type="button" class="crate-step" data-crate-next aria-label="Next track">→</button>
+          </div>
+          <p class="crate-hint">Flip through, click a sleeve to put it on, then click the turntable.</p>
         </section>
       </div>
 

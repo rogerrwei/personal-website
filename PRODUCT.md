@@ -29,7 +29,7 @@ Static files in this repo. Live site: https://iamroger.space. Marvin also has a 
 ## Capabilities and Constraints
 
 - Every Workshop project page has a semi-usable, clearly labeled demo: a scripted Marvin voice console, a Lithium menu bar with an accelerated clock, Group Four tab grouping, and a SlashCompute LAN that re-splits layers. Demos are simulations, not the real software.
-- Now playing: the dock, home card, and listening-room turntable read `js/config.js` `nowPlayingUrl`. The Listening room lists five recent Spotify tracks; clicking the turntable plays a ~30s Apple/iTunes sample when one exists. With no worker configured, the home card falls back to albums from `data/albums.json`.
+- Now playing: the dock, home card, and listening-room turntable read `js/config.js` `nowPlayingUrl`. The Listening room fills the old album crate with five recent Spotify tracks; click a sleeve to put it on, then click the turntable for a ~30s Apple/iTunes sample. With no worker configured, the home card falls back to albums from `data/albums.json`.
 - Stupid Little Things renders from `data/things.json`; a new tool is a folder plus one JSON entry (see `things/README.md`). Tools there do not need to match the site theme.
 - Photo frames stay empty and labeled until a file exists at the `data-photo` path (`assets/fiona.jpg`, `assets/walter.jpg`).
 - No backend beyond the Spotify worker, no contact form, no analytics.
