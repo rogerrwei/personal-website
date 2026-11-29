@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Listening room · Roger Wei</title>
+    <meta name="description" content="What Roger Wei is playing on Spotify right now, and a crate of nine albums he keeps coming back to." />
+    <meta name="theme-color" content="#2a0f2e" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/rooms/listening.css" />
+    <script src="/js/config.js" defer></script>
+    <script src="/js/chassis.js" defer></script>
+    <script src="/js/rooms.js" defer></script>
+  </head>
+  <body data-room="listening">
+    <a class="skip" href="#main">Skip to the turntable</a>
+
+    <header class="topline">
+      <a class="home-link" href="/">Roger Wei</a>
+    </header>
+
+    <main id="main" class="room">
+      <header class="room-head">
+        <h1 class="room-title"><span class="num">03</span>Listening room</h1>
+        <p class="room-sub">What's on the turntable right now, and a crate of albums I keep coming back to. Nu-metal to alt rock, with some EDM and cross-pop.</p>
+      </header>
+
+      <div class="listen-grid">
+        <section class="deck" data-deck data-np-state="crate" aria-labelledby="deck-title">
+          <div class="turntable" aria-hidden="true">
+            <div class="platter">
+              <div class="record">
+                <img class="record-label" data-deck-art src="/assets/albums/in-rainbows.webp" alt="" width="600" height="600" />
+              </div>
+            </div>
+            <svg class="tonearm" viewBox="0 0 60 200" aria-hidden="true">
+              <rect x="33" y="0" width="14" height="9" rx="2" fill="#4b4b4b" />
+              <circle cx="40" cy="22" r="15" fill="#d6d6d6" />
+              <circle cx="40" cy="22" r="6" fill="#8a8a8a" />
+              <path d="M40 22 L40 150 L22 181" fill="none" stroke="#e2e2e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M13 176 L27 184 L21 196 L7 188 Z" fill="#2b2b2b" />
+            </svg>
+            <span class="deck-knobs"><b></b><i></i></span>
+          </div>
+          <div class="deck-text">
+            <h2 class="deck-title" id="deck-title" data-deck-title>In Rainbows</h2>
+            <p class="deck-artist" data-deck-artist>Radiohead</p>
+            <div class="deck-meter" data-np="meter" hidden><span data-np="progress"></span></div>
+            <p class="deck-label" data-deck-label>From the crate</p>
+            <p class="deck-links">
+              <a data-deck-open href="https://open.spotify.com" hidden>Open in Spotify</a>
+              <button type="button" data-deck-live hidden>Back to what's on Spotify</button>
+            </p>
+          </div>
+        </section>
+
+        <section class="crate-wrap" aria-labelledby="crate-title">
+          <h2 class="sr-only" id="crate-title">The crate</h2>
+          <div class="crate" data-crate tabindex="0" role="group" aria-roledescription="carousel" aria-label="Album crate. Use the left and right arrow keys to flip.">
+            <ul class="crate-sleeves" aria-hidden="true"></ul>
+            <div class="crate-box" aria-hidden="true"></div>
+          </div>
+          <p class="crate-caption" data-crate-caption aria-live="polite">The crate</p>
+          <div class="crate-controls">
+            <button type="button" class="crate-step" data-crate-prev aria-label="Previous album">←</button>
+            <button type="button" class="btn is-fill" data-crate-play>Put it on the turntable</button>
+            <button type="button" class="crate-step" data-crate-next aria-label="Next album">→</button>
+          </div>
+          <p class="crate-hint">Drag, swipe, or use the arrow keys to flip through.</p>
+        </section>
+      </div>
+
+      <section class="crate-all" aria-labelledby="crate-all-title">
+        <h2 id="crate-all-title">Everything in the crate</h2>
+        <p>Nine albums. Pick one to pull it to the front.</p>
+        <ul class="crate-index" data-crate-index></ul>
+      </section>
+
+      <div class="drifters" aria-hidden="true">
+        <a class="drifter is-wide-only" href="/listening/#in-utero" tabindex="-1" style="--x: 90%; --y: 4%; --r: 7deg; --s: 6rem; --depth: 1.2">
+          <img src="/assets/albums/in-utero.webp" alt="" width="600" height="600" loading="lazy" />
+        </a>
+      </div>
+    </main>
+
+    <nav class="dock" aria-label="Rooms">
+      <ul class="rooms">
+        <li><a class="tab" href="/"><span class="tab-num">00</span><span class="tab-name">Home</span></a></li>
+        <li><a class="tab" href="/work/"><span class="tab-num">01</span><span class="tab-name">Workshop</span></a></li>
+        <li><a class="tab" href="/things/"><span class="tab-num">02</span><span class="tab-name">Stupid Little Things</span></a></li>
+        <li><a class="tab" href="/listening/" aria-current="page"><span class="tab-num">03</span><span class="tab-name">Listening</span></a></li>
+        <li><a class="tab" href="/shelf/"><span class="tab-num">04</span><span class="tab-name">Shelf</span></a></li>
+        <li><a class="tab" href="/dogs/"><span class="tab-num">05</span><span class="tab-name">Dogs</span></a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

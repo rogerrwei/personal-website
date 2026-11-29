@@ -1,6 +1,6 @@
 # Roger Wei
 
-Static personal site: one scrolling plaza with skip keys for About, Marvin, Lithium, Group Four, and the rest of the field.
+Static personal site built as six rooms (Home, Workshop, Stupid Little Things, Listening, Shelf, Dogs), each with its own theme, joined by one dock. Number keys 0 to 5 jump between rooms.
 
 Live: [https://iamroger.space](https://iamroger.space)
 
@@ -30,9 +30,11 @@ Reload Cursor once so `/impeccable` is picked up.
 
 ## Content to fill in later
 
-- Portrait: drop a photo at `assets/portrait.jpg`
-- Replace lorem ipsum in `index.html`
-- Later photos: `assets/dogs.jpg`, `assets/e30.jpg`, `assets/album.jpg`, `assets/civic.jpg`, `assets/book-1.jpg` … `book-5.jpg`
+- Dog photos: drop `assets/fiona.jpg` and `assets/walter.jpg`; the frames on `/dogs/` fill themselves in
+- Spotify: follow `spotify-worker/README.md`, then set `nowPlayingUrl` in `js/config.js`
+- Cancer-support write-up: `work/cancer-support/index.html`
+- New small tools: see `things/README.md`
+- Albums in the crate: `data/albums.json` plus a cover in `assets/albums/`
 
 ## Host on GitHub Pages + Namecheap
 

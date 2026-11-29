@@ -6,380 +6,215 @@
     <title>Roger Wei</title>
     <meta
       name="description"
-      content="Roger Wei — about, Marvin, Lithium, and Group Four."
+      content="Roger Wei builds his own apps and tools: Marvin, Lithium, Group Four, SlashCompute, and a pile of stupid little things."
     />
-    <link rel="icon" href="assets/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="assets/favicon.png" />
-    <link rel="stylesheet" href="css/styles.css" />
-    <script src="js/main.js" defer></script>
+    <meta name="theme-color" content="#0e5e5a" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/favicon.png" />
+    <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/minis.css" />
+    <link rel="stylesheet" href="/css/rooms/hello.css" />
+    <script src="/js/config.js" defer></script>
+    <script src="/js/chassis.js" defer></script>
+    <script src="/js/rooms.js" defer></script>
   </head>
-  <body>
+  <body data-room="hello">
     <!--
-      THESIS: The site is one HyperCard field; skip-keys jump to a window, they do not leave the desk.
-      OWN-WORLD: One-bit black on white, painted invert buttons, Chicago-like pixel chrome, Geneva-like body, fixed card rectangles.
-      STORY: A visitor reads Roger Wei in the menu bar, walks Photo / Bio / Contact, then paints a button to Marvin, Lithium, or Group Four.
-      FIRST VIEWPORT: Menu bar. STACK CONTENTS on the left. Dominant Photo window. Bio and Contact stacked beside it.
-      FORM: HyperCard Stack · seed f1b3ddc6 · challenger-hypercard · plaza grouping
+      THESIS: A personal site as a building of rooms, each in its own world, joined by one dock; it refuses the single-theme portfolio scroll.
+      OWN-WORLD: Anybody (width shifts per room) over Atkinson Hyperlegible Next. Teal and peach home, then mint workshop, orange junk drawer, plum listening room, manila shelf, grass dog park. Full-bleed color bands, drifting album covers, a dark dock with live Spotify.
+      STORY: A visitor meets Roger, sees what he is playing, then walks into the serious projects, the stupid little things, or the rest of his life.
+      FIRST VIEWPORT: Huge peach name and one-line bio left, now-playing card right on teal; below, the tall mint Workshop band with four live project previews; thinner room bands follow.
+      FORM: Room bands (comp hello-b2-teal, delegated room comps) · multi-room revamp plan · seed: none, direction pinned by the user (a different world per room, comp b in teal), no concept roll
       FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
     -->
-    <a class="skip" href="#portrait">Skip to photo</a>
+    <a class="skip" href="#main">Skip to the rooms</a>
 
-    <div class="desk">
-      <header class="menubar">
-        <p class="apple" aria-hidden="true"></p>
-        <h1 class="name">Roger Wei</h1>
-        <nav class="menus" aria-label="Stack menus">
-          <button type="button" class="menu" data-menu="stack">Stack</button>
-          <button type="button" class="menu" data-menu="card">Card</button>
-          <button type="button" class="menu is-find" data-menu="find">Find</button>
-        </nav>
-      </header>
-
-      <div class="field">
-        <nav class="contents" aria-label="Stack contents">
-          <p class="contents-head">Stack Contents</p>
-          <ol class="keys">
-            <li><a class="key" data-nav="portrait" href="#portrait">About</a></li>
-            <li><a class="key" data-nav="marvin" href="#marvin">Marvin</a></li>
-            <li><a class="key" data-nav="lithium" href="#lithium">Lithium</a></li>
-            <li><a class="key" data-nav="group-four" href="#group-four">Group Four</a></li>
-            <li><a class="key" data-nav="future" href="#future">Future</a></li>
-            <li><a class="key" data-nav="dogs" href="#dogs">Dogs</a></li>
-            <li><a class="key" data-nav="e30" href="#e30">Dream car</a></li>
-            <li><a class="key" data-nav="quote" href="#quote">Quote</a></li>
-            <li><a class="key" data-nav="books" href="#books">Books</a></li>
-            <li><a class="key" data-nav="civic" href="#civic">Civic</a></li>
-          </ol>
-          <p class="stamp">Stack · one field</p>
-        </nav>
-
-        <main class="beds">
-          <article class="bed bed-portrait" id="portrait">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Photo</h2>
-            </div>
-            <div class="plot">
-              <div class="plate">
-                <img
-                  class="bit"
-                  src="assets/portrait-1bit.png"
-                  alt="Liberty Walk Nissan GT-R"
-                  width="720"
-                  height="540"
-                />
-              </div>
-            </div>
-          </article>
-
-          <article class="bed bed-bio" id="bio">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Bio</h2>
-            </div>
-            <div class="plot">
-              <p class="copy">
-                Hi! I'm Roger, a 9th grade studying in California. I love developing my
-                own apps, and tools, reading vaugely philosophical texts, and going
-                down multiple rabbit holes on the internet. I hope to pursue a carreer in
-                Cognitive Science research particularily in neuro-symbolic AI.
-              </p>
-              <p class="copy">
-                I have two dogs, both german shepherds that me and my family adopted. I play violin
-                and piano, and enjoy a wide range of music, from nu-metal to alt rock, as well as edm and
-                cross-pop. I also tutor kids for free online, as well as being part of the school debate
-                team.
-              </p>
-            </div>
-          </article>
-
-          <article class="bed bed-now" id="now">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Contact</h2>
-            </div>
-            <div class="plot">
-              <p class="copy">
-                Right now I'm working on some personal projects, and locking in on 2 AP courses.
-              </p>
-              <ul class="paints">
-                <li><a class="paint is-fill" href="#marvin">Marvin</a></li>
-                <li><a class="paint" href="#lithium">Lithium</a></li>
-                <li><a class="paint" href="#group-four">Group Four</a></li>
-              </ul>
-              <ul class="gates">
-                <li><a class="gate" href="https://github.com/RizzyRoger">Me on Git</a></li>
-                <li>
-                  <a class="gate" href="mailto:rogerwei489@gmail.com">rogerwei489@gmail.com</a>
-                </li>
-                <li>
-                  <a class="gate" href="https://discord.com/users/1413610258726780951">Me on Discord</a>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="bed bed-marvin" id="marvin">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Marvin</h2>
-            </div>
-            <div class="plot">
-              <p class="copy">
-                Inspired by the paranoid android from the Hitchhikers Guide to the Galaxy, Marvin
-                is a personal assistant that automates what should be automated. Not what can be
-                automated. This means that Marvin is a voice activated centralized control for your
-                computer.
-              </p>
-              <p class="copy">
-                Marvin integrates into spotify, obsidian vault, can modify files, search the web, and help with
-                time management. Marvin supports Grok, Claude, and ChatGPT api keys, meaning you don't sacrafice
-                any quality for more features.
-              </p>
-              <ul class="paints">
-                <li><a class="paint is-fill" href="https://marvin.sarl">marvin.sarl</a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="bed bed-lithium" id="lithium">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Lithium</h2>
-            </div>
-            <div class="plot">
-              <p class="copy">
-                A personal tool I think might be able to benefit more people.
-                Lithium helps with time management by putting limits on websites, that you can adjust.
-                Settings for custom presets help make it easier
-              </p>
-              <p class="copy">
-                To install, dowload the folder or clone it. Then go to chrome extensions,
-                turn on developer mode, and simply load in the folder from load unpacked
-                Lithium resides at the top bar in your mac.
-              </p>
-              <ul class="paints">
-                <li>
-                  <a class="paint is-fill" href="https://github.com/RizzyRoger/lithium">GitHub</a>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="bed bed-group" id="group-four">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Group Four</h2>
-            </div>
-            <div class="plot">
-              <p class="copy">
-                Group 4 uses Grok to group tabs based on context, not the type of tab. Everyone
-                has a huge ammount of not sorted tabs on their browser. Group 4 groups them to optimise tabs.
-              </p>
-              <p class="copy">
-                To install, simply download or clone the folder from my git. Then go to chrome extensions, turn on developer mode,
-                and load in the folder from load unpacked. Then pin the browser extension, click on it, and input your Grok API key.
-                One click and it sorts all your tabs
-              </p>
-              <ul class="paints">
-                <li>
-                  <a class="paint is-fill" href="https://github.com/RizzyRoger/Group-4">GitHub</a>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="bed bed-spotify" id="spotify">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Spotify playing now</h2>
-            </div>
-            <div class="plot">
-              <p class="copy">
-                Lorem ipsum dolor sit amet — consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt. Embed later.
-              </p>
-            </div>
-          </article>
-
-          <article class="bed bed-future" id="future">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Future plan</h2>
-            </div>
-            <div class="plot">
-              <p class="copy">
-                I hope to get into a career in research in cognitive science
-                I feel that there is a lot of untapped potentual in creating
-                desision models using embodied theory of perception.
-              </p>
-              <p class="copy">
-                Aditionally, I want to study neuroscience, and developmental
-                psychology, the key subjects in the field of the problem of
-                consiousness.
-              </p>
-            </div>
-          </article>
-
-          <article class="bed bed-dogs-pic" id="dogs">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Dogs</h2>
-            </div>
-            <div class="plot">
-              <div class="bare" data-src="assets/dogs.jpg" data-alt="Dogs">
-                <p class="note">Photo loads from assets/dogs.jpg</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="bed bed-dogs-copy" id="dogs-copy">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Dogs</h2>
-            </div>
-            <div class="plot">
-              <p class="copy">
-                I have 2 adopted dogs that me and my family both fostered
-                from shelters before deciding to adopt them. Fiona, the
-                bigger shepheard is around 8 years old.
-              </p>
-              <p class="copy">
-                Walter, the smaller, darker one is around 3-4 years old
-                as of now.
-              </p>
-            </div>
-          </article>
-
-          <article class="bed bed-e30" id="e30">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Dream car BMW E30</h2>
-            </div>
-            <div class="plot">
-              <div class="bare" data-src="assets/e30.jpg" data-alt="BMW E30">
-                <p class="note">Photo loads from assets/e30.jpg</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="bed bed-mods" id="mods">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Ideal Setup</h2>
-            </div>
-            <div class="plot">
-              <p class="copy">
-                There's just something iconic about the e30. The engines for
-                this call are just all so economicable, and low mainanence. Plus
-                the drivetrain and the body are all just so clean.
-              </p>
-              <p class="copy">This car is undoubtedly my dream car. I'd:</p>
-              <ul class="ticks">
-                <li>Put in a panem body kit, maybe widebody</li>
-                <li>Put fresh coilers + camber plates</li>
-                <li>Racing cage + sports exaust</li>
-                <li>Definitely wrap</li>
-                <li>Get Azev type A</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="bed bed-quote" id="quote">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Quote</h2>
-            </div>
-            <div class="plot">
-              <blockquote class="quote">"quote here"</blockquote>
-            </div>
-          </article>
-
-          <article class="bed bed-books" id="books">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Fav books</h2>
-            </div>
-            <div class="plot">
-              <ul class="shelf">
-                <li class="book">
-                  <div class="bare" data-src="assets/book-1.webp" data-alt="The Society of Mind by Marvin Minsky">
-                    <p class="note">Book 1</p>
-                  </div>
-                  <p class="copy">The Society of Mind — Marvin Minsky</p>
-                </li>
-                <li class="book">
-                  <div class="bare" data-src="assets/book-2.jpg" data-alt="The Three-Body Problem by Cixin Liu">
-                    <p class="note">Book 2</p>
-                  </div>
-                  <p class="copy">The Three-Body Problem — Cixin Liu</p>
-                </li>
-                <li class="book">
-                  <div class="bare" data-src="assets/book-3.jpg" data-alt="Six Metaphysical Meditations by René Descartes">
-                    <p class="note">Book 3</p>
-                  </div>
-                  <p class="copy">Six Metaphysical Meditations — René Descartes</p>
-                </li>
-                <li class="book">
-                  <div class="bare" data-src="assets/book-4.webp" data-alt="The Cambridge Companion to Locke’s Essay Concerning Human Understanding, edited by Lex Newman">
-                    <p class="note">Book 4</p>
-                  </div>
-                  <p class="copy">The Cambridge Companion to Locke’s Essay — Lex Newman</p>
-                </li>
-                <li class="book">
-                  <div class="bare" data-src="assets/book-5.jpg" data-alt="The Hitchhiker’s Guide to the Galaxy by Douglas Adams">
-                    <p class="note">Book 5</p>
-                  </div>
-                  <p class="copy">The Hitchhiker’s Guide to the Galaxy — Douglas Adams</p>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="bed bed-album" id="album">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Album / record player</h2>
-            </div>
-            <div class="plot">
-              <div class="bare" data-src="assets/album.jpg" data-alt="Favorite album and record player">
-                <p class="note">Photo loads from assets/album.jpg</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="bed bed-civic" id="civic">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Honda Civic build</h2>
-            </div>
-            <div class="plot">
-              <div class="bare" data-src="assets/civic.jpg" data-alt="Honda Civic build">
-                <p class="note">Photo loads from assets/civic.jpg</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="bed bed-civic-plan" id="civic-plan">
-            <div class="titlebar">
-              <span class="close" aria-hidden="true"></span>
-              <h2 class="wintitle">Civic rundown</h2>
-            </div>
-            <div class="plot">
-              <p class="copy">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
-                tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean
-                vulputate eleifend tellus.
-              </p>
-              <p class="copy">
-                Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac,
-                enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a,
-                tellus.
-              </p>
-            </div>
-          </article>
-        </main>
+    <header class="hero">
+      <div class="hero-intro">
+        <h1 class="hero-name">Roger Wei</h1>
+        <p class="hero-line">
+          Builds his own apps and tools. Wants to research neuro-symbolic AI. Two German shepherds.
+        </p>
       </div>
-    </div>
+
+      <aside class="np-card" data-np-state="crate" aria-labelledby="np-card-title">
+        <a class="np-card-art" href="/listening/">
+          <img data-np="art" src="/assets/albums/in-rainbows.webp" alt="Cover of In Rainbows" width="600" height="600" />
+        </a>
+        <div class="np-card-text">
+          <h2 class="np-card-title" id="np-card-title" data-np="title">In Rainbows</h2>
+          <p class="np-card-artist" data-np="artist">Radiohead</p>
+          <div class="np-card-meter" data-np="meter" hidden>
+            <span data-np="progress"></span>
+          </div>
+          <p class="np-card-label" data-np="label">From the crate</p>
+          <a class="np-card-open" data-np="open" href="/listening/" hidden>Open in Spotify</a>
+        </div>
+      </aside>
+    </header>
+
+    <main id="main" class="bands">
+      <section class="band band-work" aria-labelledby="band-work-title">
+        <a class="band-head" href="/work/">
+          <h2 id="band-work-title"><span class="num">01</span> Workshop</h2>
+          <p>Serious projects. Two started at hackathons.</p>
+        </a>
+        <ul class="previews">
+          <li>
+            <a class="preview" href="/work/marvin/">
+              <span class="mini mini-marvin" aria-hidden="true">
+                <span class="side"><i></i><i></i><i></i><i></i></span>
+                <span class="main">
+                  <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="say">“Marvin, play some Radiohead.”</span>
+                </span>
+              </span>
+              <strong>Marvin</strong>
+              <span>Local voice AI agent</span>
+            </a>
+          </li>
+          <li>
+            <a class="preview" href="/work/lithium/">
+              <span class="mini mini-lithium" aria-hidden="true">
+                <span class="bar"><b>Li</b><span>9:41</span></span>
+                <span class="pop">
+                  <span class="row"><span>youtube.com</span><em>25 min</em><u style="--w: 62%"></u></span>
+                  <span class="row is-out"><span>reddit.com</span><em>blocked</em><u></u></span>
+                  <span class="row"><span>x.com</span><em>10 min</em><u style="--w: 28%"></u></span>
+                </span>
+              </span>
+              <strong>Lithium</strong>
+              <span>macOS site time-limiter</span>
+            </a>
+          </li>
+          <li>
+            <a class="preview" href="/work/group-four/">
+              <span class="mini mini-group" aria-hidden="true">
+                <span class="strip">
+                  <span class="grp" style="--c: #1a73e8"><b>School</b>3</span>
+                  <span class="grp" style="--c: #d93025; --d: 0.25s"><b>Music</b>3</span>
+                  <span class="grp" style="--c: #188038; --d: 0.5s"><b>Code</b>3</span>
+                  <span class="grp" style="--c: #c26401; --d: 0.75s"><b>Debate</b>2</span>
+                </span>
+                <span class="page"><i></i><i></i><i></i></span>
+              </span>
+              <strong>Group Four</strong>
+              <span>AI tab grouping for Chrome</span>
+            </a>
+          </li>
+          <li>
+            <a class="preview" href="/work/slashcompute/">
+              <span class="mini mini-slash" aria-hidden="true">
+                <span class="lan">
+                  <span class="packet"></span>
+                  <span class="mac"><span></span>Mac 1</span>
+                  <span class="mac" style="--d: 0.8s"><span></span>Mac 2</span>
+                  <span class="mac" style="--d: 1.6s"><span></span>PC</span>
+                  <span class="mac" style="--d: 2.4s"><span></span>Mac 3</span>
+                </span>
+              </span>
+              <strong>SlashCompute <span class="tag is-hack">hackathon</span></strong>
+              <span>Pooled computers, one LLM</span>
+            </a>
+          </li>
+        </ul>
+        <a class="band-more" href="/work/cancer-support/">Also from a hackathon: AI support for kids with cancer and their families</a>
+      </section>
+
+      <section class="band band-things" aria-labelledby="band-things-title">
+        <a class="band-head" href="/things/">
+          <h2 id="band-things-title"><span class="num">02</span> Stupid Little Things</h2>
+        </a>
+        <ul class="chips" data-things-chips>
+          <li><a class="chip" href="https://github.com/RizzyRoger/Obsidian-Tweaks">Rollover Todos</a></li>
+          <li><a class="chip" href="https://github.com/RizzyRoger/Obsidian-Spellcheck">Spellcheck</a></li>
+          <li><a class="chip is-ghost" href="/things/">Next dumb idea goes here</a></li>
+        </ul>
+      </section>
+
+      <a class="band band-thin band-listening" href="/listening/">
+        <span class="band-row">
+          <span class="num">03</span>
+          <span class="band-title">Listening room</span>
+          <span class="band-note">what’s on the turntable</span>
+          <span class="band-arrow" aria-hidden="true">→</span>
+        </span>
+        <span class="band-reveal"><span>Live from Spotify, plus a crate of nine albums I keep coming back to.</span></span>
+      </a>
+      <a class="band band-thin band-shelf" href="/shelf/">
+        <span class="band-row">
+          <span class="num">04</span>
+          <span class="band-title">Shelf</span>
+          <span class="band-note">books, quotes, cogsci</span>
+          <span class="band-arrow" aria-hidden="true">→</span>
+        </span>
+        <span class="band-reveal"><span>Minsky, Cixin Liu, Descartes, Locke, Douglas Adams, and where I want to end up.</span></span>
+      </a>
+      <a class="band band-thin band-dogs" href="/dogs/">
+        <span class="band-row">
+          <span class="num">05</span>
+          <span class="band-title">Dogs</span>
+          <span class="band-note">Fiona and Walter</span>
+          <span class="band-arrow" aria-hidden="true">→</span>
+        </span>
+        <span class="band-reveal"><span>Two adopted German shepherds, and the rest of what I do off the clock.</span></span>
+      </a>
+
+      <div class="drifters" aria-hidden="true">
+        <a class="drifter is-wide-only" href="/listening/#mezzanine" tabindex="-1" style="--x: 86%; --y: 60%; --r: 7deg; --s: 6.5rem; --depth: 1.2">
+          <img src="/assets/albums/mezzanine.webp" alt="" width="600" height="600" loading="lazy" />
+        </a>
+        <a class="drifter is-wide-only" href="/listening/#selected-ambient-works" tabindex="-1" style="--x: 92%; --y: 70%; --r: -8deg; --s: 5.5rem; --depth: 0.7; --delay: -3s">
+          <img src="/assets/albums/selected-ambient-works.webp" alt="" width="600" height="600" loading="lazy" />
+        </a>
+        <a class="drifter" href="/listening/#nevermind" tabindex="-1" style="--x: 83%; --y: 82%; --r: 5deg; --s: 6rem; --depth: 1; --delay: -5s">
+          <img src="/assets/albums/nevermind.webp" alt="" width="600" height="600" loading="lazy" />
+        </a>
+        <a class="drifter is-wide-only" href="/listening/#anima" tabindex="-1" style="--x: 91%; --y: 93%; --r: -4deg; --s: 5.75rem; --depth: 1.4; --delay: -7s">
+          <img src="/assets/albums/anima.webp" alt="" width="600" height="600" loading="lazy" />
+        </a>
+      </div>
+    </main>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="about-copy">
+        <p>
+          Hi! I'm Roger, a 9th grade studying in California. I love developing my own apps, and tools,
+          reading vaugely philosophical texts, and going down multiple rabbit holes on the internet. I hope to
+          pursue a carreer in Cognitive Science research particularily in neuro-symbolic AI.
+        </p>
+        <p>
+          I have two dogs, both german shepherds that me and my family adopted. I play violin and piano, and
+          enjoy a wide range of music, from nu-metal to alt rock, as well as edm and cross-pop. I also tutor
+          kids for free online, as well as being part of the school debate team.
+        </p>
+      </div>
+      <div class="about-now">
+        <h3>Right now</h3>
+        <p>Working on some personal projects, and locking in on 2 AP courses.</p>
+        <ul class="contact">
+          <li><a class="btn is-fill" href="mailto:rogerwei489@gmail.com">rogerwei489@gmail.com</a></li>
+          <li><a class="btn" href="https://github.com/RizzyRoger">Me on GitHub</a></li>
+          <li><a class="btn" href="https://discord.com/users/1413610258726780951">Me on Discord</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>iamroger.space · press 0 to 5 to jump between rooms</p>
+    </footer>
+
+    <nav class="dock" aria-label="Rooms">
+      <ul class="rooms">
+        <li><a class="tab" href="/" aria-current="page"><span class="tab-num">00</span><span class="tab-name">Home</span></a></li>
+        <li><a class="tab" href="/work/"><span class="tab-num">01</span><span class="tab-name">Workshop</span></a></li>
+        <li><a class="tab" href="/things/"><span class="tab-num">02</span><span class="tab-name">Stupid Little Things</span></a></li>
+        <li><a class="tab" href="/listening/"><span class="tab-num">03</span><span class="tab-name">Listening</span></a></li>
+        <li><a class="tab" href="/shelf/"><span class="tab-num">04</span><span class="tab-name">Shelf</span></a></li>
+        <li><a class="tab" href="/dogs/"><span class="tab-num">05</span><span class="tab-name">Dogs</span></a></li>
+      </ul>
+    </nav>
   </body>
 </html>

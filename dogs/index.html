@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dogs · Roger Wei</title>
+    <meta name="description" content="Fiona and Walter, Roger Wei's two adopted German shepherds, and what he does off the clock." />
+    <meta name="theme-color" content="#1f7a3a" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/rooms/dogs.css" />
+    <script src="/js/config.js" defer></script>
+    <script src="/js/chassis.js" defer></script>
+    <script src="/js/rooms.js" defer></script>
+  </head>
+  <body data-room="dogs">
+    <a class="skip" href="#main">Skip to the dogs</a>
+
+    <header class="topline">
+      <a class="home-link" href="/">Roger Wei</a>
+    </header>
+
+    <main id="main" class="room">
+      <header class="room-head">
+        <h1 class="room-title"><span class="num">05</span>Dogs</h1>
+        <p class="room-sub dogs-intro">Fiona and Walter. Both adopted German shepherds.</p>
+      </header>
+
+      <div class="yard">
+        <figure class="polaroid">
+          <div class="photo" data-photo="/assets/fiona.jpg" data-alt="Fiona, a German shepherd">Fiona's photo goes here</div>
+          <figcaption><b>Fiona</b> · the bigger one, around 8</figcaption>
+        </figure>
+
+        <div class="ball-spot">
+          <button type="button" class="ball" data-ball aria-label="Throw the ball">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" fill="#d4f046" />
+              <circle cx="50" cy="50" r="46" fill="none" stroke="#b9d630" stroke-width="3" />
+              <path d="M14 22 C38 36 38 64 14 78" fill="none" stroke="#fbfbf6" stroke-width="5" stroke-linecap="round" />
+              <path d="M86 22 C62 36 62 64 86 78" fill="none" stroke="#fbfbf6" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </button>
+          <p class="ball-count" data-ball-count aria-live="polite">Go on, throw it.</p>
+        </div>
+
+        <figure class="polaroid">
+          <div class="photo" data-photo="/assets/walter.jpg" data-alt="Walter, a German shepherd">Walter's photo goes here</div>
+          <figcaption><b>Walter</b> · smaller, darker, around 3–4</figcaption>
+        </figure>
+      </div>
+
+      <p class="dogs-story">
+        I have 2 adopted dogs that me and my family both fostered from shelters before deciding to adopt them.
+      </p>
+
+      <section class="offclock" aria-labelledby="offclock-title">
+        <h2 id="offclock-title">Off the clock</h2>
+        <ul class="pastimes">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3l6 6M18 6l-7.5 7.5M9 11c-3 0-5 2-5 4.5S6 21 8.5 21 13 19 13 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            Violin
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2" /><path d="M8 5v8M12 5v8M16 5v8" stroke="currentColor" stroke-width="2" /></svg>
+            Piano
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-4 3v-3H4z M15 9h5v8h-1v3l-4-3h-4v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+            School debate team
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2.5 9 2.5 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+            Tutoring kids for free online
+          </li>
+        </ul>
+        <p>And a lot of music. The <a href="/listening/">listening room</a> has the evidence.</p>
+      </section>
+
+      <div class="drifters" aria-hidden="true">
+        <a class="drifter is-wide-only" href="/listening/#ten-thousand-fists" tabindex="-1" style="--x: 89%; --y: 4%; --r: 8deg; --s: 6rem; --depth: 1.2">
+          <img src="/assets/albums/ten-thousand-fists.webp" alt="" width="600" height="600" loading="lazy" />
+        </a>
+        <a class="drifter is-wide-only" href="/listening/#nevermind" tabindex="-1" style="--x: 4%; --y: 80%; --r: -6deg; --s: 5.25rem; --depth: 0.8; --delay: -5s">
+          <img src="/assets/albums/nevermind.webp" alt="" width="600" height="600" loading="lazy" />
+        </a>
+      </div>
+    </main>
+
+    <nav class="dock" aria-label="Rooms">
+      <ul class="rooms">
+        <li><a class="tab" href="/"><span class="tab-num">00</span><span class="tab-name">Home</span></a></li>
+        <li><a class="tab" href="/work/"><span class="tab-num">01</span><span class="tab-name">Workshop</span></a></li>
+        <li><a class="tab" href="/things/"><span class="tab-num">02</span><span class="tab-name">Stupid Little Things</span></a></li>
+        <li><a class="tab" href="/listening/"><span class="tab-num">03</span><span class="tab-name">Listening</span></a></li>
+        <li><a class="tab" href="/shelf/"><span class="tab-num">04</span><span class="tab-name">Shelf</span></a></li>
+        <li><a class="tab" href="/dogs/" aria-current="page"><span class="tab-num">05</span><span class="tab-name">Dogs</span></a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "source": "Cover art from the iTunes Search API (itunes.apple.com/search and /lookup, 600x600 artwork), converted to webp. Album picks from Roger's local music library.",
+  "albums": [
+    { "slug": "in-rainbows", "title": "In Rainbows", "artist": "Radiohead", "year": 2007, "art": "/assets/albums/in-rainbows.webp" },
+    { "slug": "mezzanine", "title": "Mezzanine", "artist": "Massive Attack", "year": 1998, "art": "/assets/albums/mezzanine.webp" },
+    { "slug": "selected-ambient-works", "title": "Selected Ambient Works 85-92", "artist": "Aphex Twin", "year": 1992, "art": "/assets/albums/selected-ambient-works.webp" },
+    { "slug": "nevermind", "title": "Nevermind", "artist": "Nirvana", "year": 1991, "art": "/assets/albums/nevermind.webp" },
+    { "slug": "anima", "title": "ANIMA", "artist": "Thom Yorke", "year": 2019, "art": "/assets/albums/anima.webp" },
+    { "slug": "in-utero", "title": "In Utero", "artist": "Nirvana", "year": 1993, "art": "/assets/albums/in-utero.webp" },
+    { "slug": "ten-thousand-fists", "title": "Ten Thousand Fists", "artist": "Disturbed", "year": 2005, "art": "/assets/albums/ten-thousand-fists.webp" },
+    { "slug": "slipknot", "title": "Slipknot", "artist": "Slipknot", "year": 1999, "art": "/assets/albums/slipknot.webp" },
+    { "slug": "music", "title": "MUSIC", "artist": "Playboi Carti", "year": 2025, "art": "/assets/albums/music.webp" }
+  ]
+}

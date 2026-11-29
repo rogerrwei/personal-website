@@ -1,0 +1,21 @@
+{
+  "howToAdd": "Drop the tool in things/<slug>/ (it can be any static site, any style), then add one entry below. url can also point off-site.",
+  "things": [
+    {
+      "slug": "rollover-todos",
+      "title": "Rollover Todos",
+      "kind": "Obsidian plugin",
+      "blurb": "Copies yesterday's unfinished todos into today's matching checkbox categories, instead of dumping them at the bottom.",
+      "url": "https://github.com/RizzyRoger/Obsidian-Tweaks",
+      "preview": "todos"
+    },
+    {
+      "slug": "spellcheck",
+      "title": "Spellcheck",
+      "kind": "Obsidian plugin",
+      "blurb": "Walks through spelling and grammar suggestions from top to bottom, with accept and ignore. Yes, I needed this.",
+      "url": "https://github.com/RizzyRoger/Obsidian-Spellcheck",
+      "preview": "spell"
+    }
+  ]
+}

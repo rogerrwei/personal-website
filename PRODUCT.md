@@ -8,53 +8,55 @@ web
 
 ## Stack
 
-static HTML/CSS/JS. Preview with `python3 -m http.server 8080`. Hosted on GitHub Pages at https://iamroger.space (custom domain via Namecheap).
+static HTML/CSS/JS, multi-page with root-absolute paths. Preview with `python3 -m http.server 8080` from the repo root. Hosted on GitHub Pages at https://iamroger.space (custom domain via Namecheap). Live Spotify data comes from a small Cloudflare Worker in `spotify-worker/`.
 
 ## Users
 
-People who want to know who Roger Wei is, then look at the projects he ships: Marvin, Lithium, and Group Four.
+People who want to know who Roger Wei is, see what he is listening to, and poke at the things he has built: Marvin, Lithium, Group Four, SlashCompute, an AI cancer-support hackathon project, and a pile of small tools.
 
 ## Product Purpose
 
-A personal site as one HyperCard field. The person is first, then the work, then the rest of the field. Success is a visitor who remembers the name and can skip to a project or a later window in one click.
+A personal site as a building of rooms. Each room has its own theme and its own scroll, joined by one dock. Success is a visitor who remembers the name, tries at least one project demo, and wanders into a second room because it looked fun.
 
 ## Positioning
 
-One scrolling field. A sticky directory of skip keys: About, Marvin, Lithium, Group Four, Future, Dogs, Dream car, Quote, Books, Civic. Not a blog, not a CMS, not an app. `/marvin`, `/lithium`, and `/group-four` redirect to the matching hash.
+Six rooms, not one long scroll: Home (teal), Workshop (mint, serious projects with one page each), Stupid Little Things (orange junk drawer for small tools at `/things/<slug>/`), Listening (plum, live Spotify plus an album crate), Shelf (manila, books, quotes, future plan), Dogs (grass, Fiona and Walter, off-the-clock life). Number keys 0 to 5 jump between rooms. Not a blog, not a CMS. `/marvin`, `/lithium`, and `/group-four` redirect to their Workshop pages.
 
 ## Operating Context
 
-Static files in this repo. Live site: https://iamroger.space. Marvin also has a separate product site at https://marvin.sarl. Lithium is a macOS menu bar app, source at https://github.com/RizzyRoger/lithium. Group Four is a Chrome tab-grouping extension, source at https://github.com/RizzyRoger/Group-4.
+Static files in this repo. Live site: https://iamroger.space. Marvin also has a product site at https://marvin.sarl. SlashCompute has https://slashcompute.com. Sources: https://github.com/RizzyRoger/marvin, https://github.com/RizzyRoger/Lithium, https://github.com/RizzyRoger/Group-4, https://github.com/RizzyRoger/SlashCompute-V2, and the Obsidian plugins https://github.com/RizzyRoger/Obsidian-Tweaks and https://github.com/RizzyRoger/Obsidian-Spellcheck.
 
 ## Capabilities and Constraints
 
-- One scrolling field of HyperCard windows: Photo (1-bit plate), Bio, Contact with painted project buttons, Marvin, Lithium, Group Four, Spotify, future plan, dogs, dream car, quote, books, album, Civic.
-- Image beds stay empty until a file is dropped at the `data-src` path on that bed.
-- Body copy that is not a real project teaser is lorem ipsum, meant to be replaced.
-- No backend, no contact form, no analytics in this pass.
-- A live in-browser Marvin demo is out of scope for this static host.
+- Every Workshop project page has a semi-usable, clearly labeled demo: a scripted Marvin voice console, a Lithium menu bar with an accelerated clock, Group Four tab grouping, and a SlashCompute LAN that re-splits layers. Demos are simulations, not the real software.
+- Now playing: the dock, home card, and listening-room turntable read `js/config.js` `nowPlayingUrl`. With no worker configured, they show an album from the crate.
+- Stupid Little Things renders from `data/things.json`; a new tool is a folder plus one JSON entry (see `things/README.md`). Tools there do not need to match the site theme.
+- Photo frames stay empty and labeled until a file exists at the `data-photo` path (`assets/fiona.jpg`, `assets/walter.jpg`).
+- No backend beyond the Spotify worker, no contact form, no analytics.
 
 ## Brand Commitments
 
 - Name: Roger Wei
 - Domain: iamroger.space
-- Project names: Marvin (local voice AI agent), Lithium (macOS site time-limiter), Group Four (Chrome tab manager)
-- Incumbent visual world: HyperCard Stack (seed f1b3ddc6). One-bit black on white, painted invert buttons, Chicago-like pixel chrome, Geneva-like body, fixed card rectangles. Plaza Beds is kept on the `plaza-beds` git branch only.
+- Project names: Marvin (local voice AI agent), Lithium (macOS site time-limiter), Group Four (Chrome tab grouping), SlashCompute (pooled computers, one shared LLM; hackathon), AI cancer support (hackathon)
+- Roger's own bio and future-plan copy is kept as he wrote it, spelling included.
+- Visual world: multi-room revamp (approved home comp hello-b2-teal; room comps in `.impeccable/mocks/rooms/`). The HyperCard stack is kept on the `hypercard-backup` branch and Plaza Beds on `plaza-beds`.
 
 ## Evidence on Hand
 
-- Site markup: `index.html`, redirect pages at `marvin/index.html`, `lithium/index.html`, `group-four/index.html`, `css/styles.css`
-- Welcome plate is `assets/portrait-1bit.png` (dithered from `assets/portrait.jpg`). Later photos (`dogs.jpg`, `e30.jpg`, `album.jpg`, `civic.jpg`, books) are the same drop-in pattern.
-- No recorded demo clips yet
+- Pages: `index.html`, `work/` (index plus `marvin/`, `lithium/`, `group-four/`, `slashcompute/`, `cancer-support/`), `things/`, `listening/`, `shelf/`, `dogs/`
+- Styles: `css/base.css` (tokens, dock, shared parts), `css/minis.css`, `css/rooms/*.css`. Scripts: `js/chassis.js`, `js/rooms.js`, `js/demos.js`
+- Album covers in `assets/albums/` with `data/albums.json`; book covers `assets/book-1` to `book-5`
+- No dog photos yet, no cancer-support write-up yet, no recorded demo clips
 - Do not invent testimonials, metrics, or download numbers
 
 ## Product Principles
 
-- Person first, then projects, then the rest of the field.
+- Person first, then projects, then the rest of life.
+- Every room may look different; navigation must not.
 - Leave labeled empty slots rather than fake photographs.
 - Keep the site static and hostable from the repo root.
-- Match the shipped HyperCard stack unless a redesign is explicitly requested.
 
 ## Accessibility & Inclusion
 
-Target WCAG 2.2 AA on future UI work. Semantic HTML, visible focus, readable contrast.
+Target WCAG 2.2 AA. Semantic HTML, visible focus, readable contrast in every room theme, all motion off under `prefers-reduced-motion`, every demo usable by keyboard.

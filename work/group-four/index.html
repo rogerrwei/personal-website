@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Group Four · Workshop · Roger Wei</title>
+    <meta name="description" content="Group Four is a Chrome extension that uses Grok to group your tabs by context. Try the demo." />
+    <meta name="theme-color" content="#cff5e1" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/rooms/work.css" />
+    <script src="/js/config.js" defer></script>
+    <script src="/js/chassis.js" defer></script>
+    <script src="/js/demos.js" defer></script>
+  </head>
+  <body data-room="work">
+    <a class="skip" href="#main">Skip to Group Four</a>
+
+    <main id="main" class="room project-page">
+      <div class="project-grid">
+        <header class="project-copy">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="/work/">Workshop</a></li>
+              <li><span aria-current="page">Group Four</span></li>
+            </ol>
+          </nav>
+          <h1 class="room-title project-title">Group Four</h1>
+          <p class="project-lede">One click and it sorts all your tabs.</p>
+          <p>
+            Everyone has a huge amount of unsorted tabs in their browser. Group Four uses Grok to group them by context, not by
+            the type of tab, so your bio notes and the Khan Academy video for them end up together.
+          </p>
+          <div class="project-actions">
+            <a class="btn is-fill" href="https://github.com/RizzyRoger/Group-4">View on GitHub</a>
+            <a class="btn" href="#group-install">How to install</a>
+          </div>
+        </header>
+
+        <section class="stage" aria-labelledby="group-demo-title">
+          <h2 class="sr-only" id="group-demo-title">Group Four demo</h2>
+          <span class="stage-tag" aria-hidden="true">Try it · demo</span>
+          <div class="app gf" data-demo="group-four">
+            <div class="gf-top">
+              <i></i><i></i><i></i>
+              <div class="gf-ext">
+                <button type="button" class="is-quiet" data-gf-scramble>Scramble</button>
+                <button type="button" data-gf-group>Group tabs</button>
+              </div>
+            </div>
+            <div class="gf-body">
+              <ul class="gf-tabs" data-gf-tabs aria-label="Open tabs"></ul>
+              <div class="gf-page">
+                <strong>Group Four</strong>
+                <p class="gf-status" data-gf-status aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+          <p class="stage-note">Scripted demo. The real extension sends your tab titles to Grok using your own API key.</p>
+        </section>
+      </div>
+
+      <section class="project-more" id="group-install" aria-labelledby="group-install-title">
+        <h2 id="group-install-title">How to install</h2>
+        <ol class="facts">
+          <li><b>Get the folder.</b> Download or clone it from GitHub.</li>
+          <li><b>Load it into Chrome.</b> Open chrome://extensions, turn on developer mode, then use Load unpacked and pick the folder.</li>
+          <li><b>Add your key.</b> Pin the extension, click it, and paste in your Grok API key.</li>
+          <li><b>Click once.</b> Every tab in the window gets grouped.</li>
+        </ol>
+      </section>
+
+      <p class="project-next"><a class="next-link" href="/work/slashcompute/">Next: SlashCompute <span aria-hidden="true">→</span></a></p>
+    </main>
+
+    <nav class="dock" aria-label="Rooms">
+      <ul class="rooms">
+        <li><a class="tab" href="/"><span class="tab-num">00</span><span class="tab-name">Home</span></a></li>
+        <li><a class="tab is-here" href="/work/"><span class="tab-num">01</span><span class="tab-name">Workshop</span></a></li>
+        <li><a class="tab" href="/things/"><span class="tab-num">02</span><span class="tab-name">Stupid Little Things</span></a></li>
+        <li><a class="tab" href="/listening/"><span class="tab-num">03</span><span class="tab-name">Listening</span></a></li>
+        <li><a class="tab" href="/shelf/"><span class="tab-num">04</span><span class="tab-name">Shelf</span></a></li>
+        <li><a class="tab" href="/dogs/"><span class="tab-num">05</span><span class="tab-name">Dogs</span></a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

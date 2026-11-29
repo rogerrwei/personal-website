@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SlashCompute · Workshop · Roger Wei</title>
+    <meta name="description" content="SlashCompute pools Macs and PCs into one shared LLM, split layer by layer. A hackathon project. Try the demo." />
+    <meta name="theme-color" content="#cff5e1" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/rooms/work.css" />
+    <script src="/js/config.js" defer></script>
+    <script src="/js/chassis.js" defer></script>
+    <script src="/js/demos.js" defer></script>
+  </head>
+  <body data-room="work">
+    <a class="skip" href="#main">Skip to SlashCompute</a>
+
+    <main id="main" class="room project-page">
+      <div class="project-grid">
+        <header class="project-copy">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="/work/">Workshop</a></li>
+              <li><span aria-current="page">SlashCompute</span></li>
+            </ol>
+          </nav>
+          <h1 class="room-title project-title">Slash­Compute</h1>
+          <div class="project-tags-row"><span class="tag is-hack">Hackathon</span></div>
+          <p class="project-lede">Pools everyday computers into one shared LLM.</p>
+          <p>
+            Apple Silicon Macs and Windows PCs join a pool, and one model gets split across them layer by layer with
+            llama.cpp RPC. No single machine has to fit the whole model. Contributors earn FLOPs for the work their computer
+            does.
+          </p>
+          <p>It started as a hackathon project that ran pipeline-parallel LoRA fine-tunes across Macs on a LAN.</p>
+          <div class="project-actions">
+            <a class="btn is-fill" href="https://slashcompute.com">Visit slashcompute.com</a>
+            <a class="btn" href="https://github.com/RizzyRoger/SlashCompute-V2">View on GitHub</a>
+          </div>
+        </header>
+
+        <section class="stage" aria-labelledby="slash-demo-title">
+          <h2 class="sr-only" id="slash-demo-title">SlashCompute demo</h2>
+          <span class="stage-tag" aria-hidden="true">Try it · demo</span>
+          <div class="app sc" data-demo="slashcompute">
+            <div class="sc-lan">
+              <div class="sc-wire" aria-hidden="true"><span class="sc-packet"></span></div>
+              <button type="button" class="sc-node" aria-pressed="true" data-ram="64" data-speed="3">
+                <span class="sc-screen"></span><span class="sc-name">Mac Studio</span><span class="sc-meta">64 GB</span><span class="sc-flops">0 GFLOPs earned</span>
+              </button>
+              <button type="button" class="sc-node" aria-pressed="true" data-ram="16" data-speed="1.2">
+                <span class="sc-screen"></span><span class="sc-name">MacBook Air</span><span class="sc-meta">16 GB</span><span class="sc-flops">0 GFLOPs earned</span>
+              </button>
+              <button type="button" class="sc-node" aria-pressed="true" data-ram="12" data-speed="2">
+                <span class="sc-screen"></span><span class="sc-name">Windows PC</span><span class="sc-meta">12 GB GPU</span><span class="sc-flops">0 GFLOPs earned</span>
+              </button>
+              <button type="button" class="sc-node" aria-pressed="true" data-ram="24" data-speed="1.6">
+                <span class="sc-screen"></span><span class="sc-name">Mac mini</span><span class="sc-meta">24 GB</span><span class="sc-flops">0 GFLOPs earned</span>
+              </button>
+            </div>
+            <div class="sc-split" data-sc-split aria-hidden="true"></div>
+            <p class="sc-legend" data-sc-legend aria-live="polite">32 layers, split by memory. Tap a computer to pull it out of the pool.</p>
+            <div class="sc-run">
+              <div class="sc-asks">
+                <button type="button" data-sc-ask="0">Explain pipeline parallelism</button>
+                <button type="button" data-sc-ask="1">Three German shepherd traits</button>
+                <button type="button" data-sc-ask="2">A haiku about spare RAM</button>
+              </div>
+              <pre class="sc-out" data-sc-out>Pick a prompt. Every token walks through each computer in the pool.</pre>
+              <div class="sc-stats"><span data-sc-pool></span><span data-sc-tps></span></div>
+            </div>
+          </div>
+          <p class="stage-note">Simulated pool. Speeds and FLOPs are illustrative, not benchmarks.</p>
+        </section>
+      </div>
+
+      <section class="project-more" aria-labelledby="slash-how">
+        <h2 id="slash-how">How the pool works</h2>
+        <ul class="facts">
+          <li><b>Split by layers.</b> The model's layers are divided between machines based on how much memory each one brings.</li>
+          <li><b>Tokens travel.</b> To produce each token, the activations pass from one computer to the next over the network, through llama.cpp's RPC backend.</li>
+          <li><b>Mixed hardware.</b> Apple Silicon Macs and Windows PCs can sit in the same pool.</li>
+          <li><b>Credit for your compute.</b> Every computer earns FLOPs for the layers it ran.</li>
+        </ul>
+      </section>
+
+      <p class="project-next"><a class="next-link" href="/work/cancer-support/">Next: AI cancer support <span aria-hidden="true">→</span></a></p>
+    </main>
+
+    <nav class="dock" aria-label="Rooms">
+      <ul class="rooms">
+        <li><a class="tab" href="/"><span class="tab-num">00</span><span class="tab-name">Home</span></a></li>
+        <li><a class="tab is-here" href="/work/"><span class="tab-num">01</span><span class="tab-name">Workshop</span></a></li>
+        <li><a class="tab" href="/things/"><span class="tab-num">02</span><span class="tab-name">Stupid Little Things</span></a></li>
+        <li><a class="tab" href="/listening/"><span class="tab-num">03</span><span class="tab-name">Listening</span></a></li>
+        <li><a class="tab" href="/shelf/"><span class="tab-num">04</span><span class="tab-name">Shelf</span></a></li>
+        <li><a class="tab" href="/dogs/"><span class="tab-num">05</span><span class="tab-name">Dogs</span></a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marvin · Workshop · Roger Wei</title>
+    <meta name="description" content="Marvin is a voice-activated control center for your computer, inspired by the paranoid android. Try the scripted demo." />
+    <meta name="theme-color" content="#cff5e1" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/rooms/work.css" />
+    <script src="/js/config.js" defer></script>
+    <script src="/js/chassis.js" defer></script>
+    <script src="/js/demos.js" defer></script>
+  </head>
+  <body data-room="work">
+    <a class="skip" href="#main">Skip to Marvin</a>
+
+    <main id="main" class="room project-page">
+      <div class="project-grid">
+        <header class="project-copy">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="/work/">Workshop</a></li>
+              <li><span aria-current="page">Marvin</span></li>
+            </ol>
+          </nav>
+          <h1 class="room-title project-title">Marvin</h1>
+          <p class="project-lede">A voice-activated control center for your computer.</p>
+          <p>
+            Inspired by the paranoid android from the Hitchhiker's Guide to the Galaxy, Marvin is a personal assistant that
+            automates what should be automated, not what can be automated.
+          </p>
+          <p>
+            Marvin plugs into Spotify and your Obsidian vault, can edit files, search the web, and help with time management. It
+            runs a local model on your machine, or uses your Grok, Claude or ChatGPT key, so you don't give up quality for
+            features.
+          </p>
+          <div class="project-actions">
+            <a class="btn is-fill" href="https://marvin.sarl">Visit marvin.sarl</a>
+            <a class="btn" href="https://github.com/RizzyRoger/marvin">View on GitHub</a>
+          </div>
+        </header>
+
+        <section class="stage" aria-labelledby="marvin-demo-title">
+          <h2 class="sr-only" id="marvin-demo-title">Marvin demo</h2>
+          <span class="stage-tag" aria-hidden="true">Try it · demo</span>
+          <div class="app mv" data-demo="marvin">
+            <div class="mv-side">
+              <div class="mv-brain">
+                <span id="mv-brain-label">Brain</span>
+                <div class="mv-toggle" role="group" aria-labelledby="mv-brain-label">
+                  <button type="button" data-brain="local" aria-pressed="true">Local</button>
+                  <button type="button" data-brain="cloud" aria-pressed="false">Cloud</button>
+                </div>
+              </div>
+              <div>
+                <span class="mv-steps-title">Pipeline</span>
+                <ol class="mv-steps">
+                  <li data-step="listen">Listening<small>Silero VAD</small></li>
+                  <li data-step="hear">Transcribing<small>Whisper large-v3-turbo</small></li>
+                  <li data-step="think">Thinking<small data-brain-name>Qwen3 4B, on this computer</small></li>
+                  <li data-step="speak">Speaking<small>Piper</small></li>
+                </ol>
+              </div>
+            </div>
+            <div class="mv-main">
+              <div class="mv-wave" aria-hidden="true"></div>
+              <ol class="mv-log" data-mv-log aria-live="polite">
+                <li class="is-hint">Pick something to say to Marvin.</li>
+              </ol>
+              <div class="mv-asks">
+                <button type="button" data-ask="0">“Play some Radiohead”</button>
+                <button type="button" data-ask="1">“Add to today’s note”</button>
+                <button type="button" data-ask="2">“Who wrote The Society of Mind?”</button>
+                <button type="button" data-ask="3">“25 minutes of focus”</button>
+              </div>
+            </div>
+          </div>
+          <p class="stage-note">Scripted demo. The real Marvin listens through your mic and runs on your computer.</p>
+        </section>
+      </div>
+
+      <section class="project-more" aria-labelledby="marvin-how">
+        <h2 id="marvin-how">How it hears you</h2>
+        <div>
+          <ol class="pipeline">
+            <li>Silero VAD</li>
+            <li>Whisper large-v3-turbo</li>
+            <li>Qwen3 4B or a cloud LLM</li>
+            <li>Piper</li>
+          </ol>
+          <ul class="facts">
+            <li><b>Voice activity detection first.</b> Silero decides when you've started and stopped talking, so nothing gets transcribed until you actually speak.</li>
+            <li><b>Speech to text.</b> Whisper large-v3-turbo turns what you said into text.</li>
+            <li><b>The brain.</b> A small local model (Qwen3 4B) by default, or Grok, Claude or ChatGPT through your own API key when you want more.</li>
+            <li><b>Text to speech.</b> Piper reads the answer back, in a suitably unenthusiastic voice.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="project-next"><a class="next-link" href="/work/lithium/">Next: Lithium <span aria-hidden="true">→</span></a></p>
+    </main>
+
+    <nav class="dock" aria-label="Rooms">
+      <ul class="rooms">
+        <li><a class="tab" href="/"><span class="tab-num">00</span><span class="tab-name">Home</span></a></li>
+        <li><a class="tab is-here" href="/work/"><span class="tab-num">01</span><span class="tab-name">Workshop</span></a></li>
+        <li><a class="tab" href="/things/"><span class="tab-num">02</span><span class="tab-name">Stupid Little Things</span></a></li>
+        <li><a class="tab" href="/listening/"><span class="tab-num">03</span><span class="tab-name">Listening</span></a></li>
+        <li><a class="tab" href="/shelf/"><span class="tab-num">04</span><span class="tab-name">Shelf</span></a></li>
+        <li><a class="tab" href="/dogs/"><span class="tab-num">05</span><span class="tab-name">Dogs</span></a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

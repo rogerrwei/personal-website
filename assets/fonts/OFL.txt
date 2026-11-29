@@ -1,6 +1,13 @@
-Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+anybody-upright.woff2
+Copyright 2020 The Anybody Project Authors (https://github.com/Etceteratype/Anybody)
 
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
+atkinson-next-var.woff2, atkinson-next-var-italic.woff2
+Copyright 2020 Braille Institute of America, Inc.
+
+courier-prime-400.woff2, courier-prime-700.woff2
+Copyright 2013 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime)
+
+Each Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
 

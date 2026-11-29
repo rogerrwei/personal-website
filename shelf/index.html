@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shelf · Roger Wei</title>
+    <meta name="description" content="Roger Wei's favorite books, quotes about minds and machines, and where he wants to end up: cognitive science research." />
+    <meta name="theme-color" content="#f3d9a4" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/rooms/shelf.css" />
+    <script src="/js/config.js" defer></script>
+    <script src="/js/chassis.js" defer></script>
+    <script src="/js/rooms.js" defer></script>
+  </head>
+  <body data-room="shelf">
+    <a class="skip" href="#main">Skip to the shelf</a>
+
+    <header class="topline">
+      <a class="home-link" href="/">Roger Wei</a>
+    </header>
+
+    <main id="main" class="room">
+      <header class="room-head">
+        <h1 class="room-title"><span class="num">04</span>Shelf</h1>
+        <p class="room-sub">Books, quotes, and where I'm headed.</p>
+      </header>
+
+      <ul class="catalog" aria-label="Favorite books">
+        <li class="card">
+          <span class="card-cover"><img src="/assets/book-1.webp" alt="Cover of The Society of Mind" width="280" height="364" loading="lazy" /></span>
+          <div>
+            <h2>The Society of Mind</h2>
+            <p>Marvin Minsky</p>
+          </div>
+        </li>
+        <li class="card">
+          <span class="card-cover"><img src="/assets/book-2.jpg" alt="Cover of The Three-Body Problem" width="663" height="1000" loading="lazy" /></span>
+          <div>
+            <h2>The Three-Body Problem</h2>
+            <p>Cixin Liu</p>
+          </div>
+        </li>
+        <li class="card">
+          <span class="card-cover"><img src="/assets/book-3.jpg" alt="Cover of Six Metaphysical Meditations" width="187" height="300" loading="lazy" /></span>
+          <div>
+            <h2>Six Metaphysical Meditations</h2>
+            <p>René Descartes</p>
+          </div>
+        </li>
+        <li class="card">
+          <span class="card-cover"><img src="/assets/book-4.webp" alt="Cover of The Cambridge Companion to Locke's Essay" width="427" height="648" loading="lazy" /></span>
+          <div>
+            <h2>The Cambridge Companion to Locke’s Essay</h2>
+            <p>Lex Newman</p>
+          </div>
+        </li>
+        <li class="card">
+          <span class="card-cover"><img src="/assets/book-5.jpg" alt="Cover of The Hitchhiker's Guide to the Galaxy" width="614" height="1000" loading="lazy" /></span>
+          <div>
+            <h2>The Hitchhiker’s Guide to the Galaxy</h2>
+            <p>Douglas Adams</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="shelf-lower">
+        <section class="quotes" data-quotes aria-labelledby="quotes-title" aria-live="polite">
+          <h2 class="sr-only" id="quotes-title">Quotes I keep around</h2>
+          <script type="application/json">
+            [
+              {
+                "text": "No computer has ever been designed that is ever aware of what it's doing; but most of the time, we aren't either.",
+                "who": "Marvin Minsky"
+              },
+              {
+                "text": "I am housed in the computer science building, but that is more of an accident than anything else … because cognitive science draws on very very many disciplines, it is not well housed within any single discipline.",
+                "who": "Fred Cummins"
+              },
+              {
+                "text": "Consciousness, then, does not appear to itself chopped up in bits. … It is nothing jointed; it flows. A 'river' or a 'stream' are the metaphors by which it is most naturally described.",
+                "who": "William James"
+              },
+              {
+                "text": "Nature versus nurture is a lie. Music is not melody versus rhythm, wine is not grapes versus alcohol and we are not environment versus genes. We are their sum, their product and their expression. They dance together and we are their performance, but neither is an adversary.",
+                "who": "Vaughan Bell"
+              }
+            ]
+          </script>
+          <blockquote class="quote">
+            <p data-quote-text>No computer has ever been designed that is ever aware of what it's doing; but most of the time, we aren't either.</p><span class="caret" aria-hidden="true"></span>
+            <footer data-quote-who>— Marvin Minsky</footer>
+          </blockquote>
+          <div class="quote-nav">
+            <button type="button" data-quote-prev aria-label="Previous quote">&lt;</button>
+            <span class="quote-count" data-quote-count aria-hidden="true">1 / 4</span>
+            <button type="button" data-quote-next aria-label="Next quote">&gt;</button>
+          </div>
+        </section>
+
+        <aside class="plan" aria-labelledby="plan-title">
+          <h2 id="plan-title">Where I'm headed</h2>
+          <p>I hope to get into a career in research in cognitive science.</p>
+          <p>
+            I feel that there is a lot of untapped potentual in creating desision models using embodied theory of perception.
+            Aditionally, I want to study neuroscience, and developmental psychology, the key subjects in the field of the problem of
+            consiousness.
+          </p>
+        </aside>
+      </div>
+
+      <div class="drifters" aria-hidden="true">
+        <a class="drifter is-wide-only" href="/listening/#selected-ambient-works" tabindex="-1" style="--x: 89%; --y: 3%; --r: -6deg; --s: 5.75rem; --depth: 1.1">
+          <img src="/assets/albums/selected-ambient-works.webp" alt="" width="600" height="600" loading="lazy" />
+        </a>
+      </div>
+    </main>
+
+    <nav class="dock" aria-label="Rooms">
+      <ul class="rooms">
+        <li><a class="tab" href="/"><span class="tab-num">00</span><span class="tab-name">Home</span></a></li>
+        <li><a class="tab" href="/work/"><span class="tab-num">01</span><span class="tab-name">Workshop</span></a></li>
+        <li><a class="tab" href="/things/"><span class="tab-num">02</span><span class="tab-name">Stupid Little Things</span></a></li>
+        <li><a class="tab" href="/listening/"><span class="tab-num">03</span><span class="tab-name">Listening</span></a></li>
+        <li><a class="tab" href="/shelf/" aria-current="page"><span class="tab-num">04</span><span class="tab-name">Shelf</span></a></li>
+        <li><a class="tab" href="/dogs/"><span class="tab-num">05</span><span class="tab-name">Dogs</span></a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

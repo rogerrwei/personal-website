@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lithium · Workshop · Roger Wei</title>
+    <meta name="description" content="Lithium is a macOS menu bar app that puts a daily time limit on any website. Try the demo." />
+    <meta name="theme-color" content="#cff5e1" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/rooms/work.css" />
+    <script src="/js/config.js" defer></script>
+    <script src="/js/chassis.js" defer></script>
+    <script src="/js/demos.js" defer></script>
+  </head>
+  <body data-room="work">
+    <a class="skip" href="#main">Skip to Lithium</a>
+
+    <main id="main" class="room project-page">
+      <div class="project-grid">
+        <header class="project-copy">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="/work/">Workshop</a></li>
+              <li><span aria-current="page">Lithium</span></li>
+            </ol>
+          </nav>
+          <h1 class="room-title project-title">Lithium</h1>
+          <p class="project-lede">A macOS menu bar app that puts a daily time limit on any website.</p>
+          <p>
+            A personal tool I think might be able to benefit more people. Give each site a daily allowance, or ban it for the
+            day, and Lithium enforces it from the top bar of your Mac.
+          </p>
+          <p>Time only counts on the tab you're actually looking at, so a YouTube tab buried in the background costs nothing.</p>
+          <div class="project-actions">
+            <a class="btn is-fill" href="https://github.com/RizzyRoger/Lithium">View on GitHub</a>
+            <a class="btn" href="#lithium-how">How blocking works</a>
+          </div>
+        </header>
+
+        <section class="stage" aria-labelledby="lithium-demo-title">
+          <h2 class="sr-only" id="lithium-demo-title">Lithium demo</h2>
+          <span class="stage-tag" aria-hidden="true">Try it · demo</span>
+          <div class="app li" data-demo="lithium">
+            <div class="li-bar">
+              <button type="button" class="li-icon" aria-expanded="true" aria-controls="li-pop" aria-label="Lithium menu">Li</button>
+              <span data-li-clock>9:41</span>
+            </div>
+            <div class="li-body">
+              <div class="li-win">
+                <div class="li-tabbar"><i></i><i></i><i></i><span class="li-url" data-li-url>youtube.com</span></div>
+                <div class="li-page" data-li-page aria-live="polite"></div>
+              </div>
+              <div class="li-pop" id="li-pop" data-open="true">
+                <ul class="li-sites" data-li-sites aria-label="Sites with limits"></ul>
+                <form class="li-add" data-li-add>
+                  <input type="text" name="site" placeholder="Add site, like twitch.tv" aria-label="Website to limit" autocomplete="off" spellcheck="false" />
+                  <div class="li-step">
+                    <button type="button" data-li-step="-5" aria-label="Five minutes less">−</button>
+                    <output data-li-mins aria-live="polite">15 min</output>
+                    <button type="button" data-li-step="5" aria-label="Five minutes more">+</button>
+                  </div>
+                  <button type="submit" class="li-add-btn">Add</button>
+                </form>
+                <div class="li-foot">
+                  <span>Demo clock: 1 second = 1 minute</span>
+                  <button type="button" data-li-reset>New day</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="stage-note">Pick a site to open it. The timer only runs on the site you have open, just like the real app.</p>
+        </section>
+      </div>
+
+      <section class="project-more" id="lithium-how" aria-labelledby="lithium-how-title">
+        <h2 id="lithium-how-title">How blocking works</h2>
+        <ul class="facts">
+          <li><b>A redirect layer.</b> Once a second, Lithium checks the active tab in your frontmost browser. If that site is out of time, the tab gets sent to a “Site Blocked for the day” page.</li>
+          <li><b>An optional hard block.</b> For the days you don't trust yourself, Lithium can also write the site into <code>/etc/hosts</code>, so it won't load at all.</li>
+          <li><b>Only the tab you're looking at counts.</b> Background tabs and other windows don't burn your minutes.</li>
+          <li><b>Build it yourself.</b> Clone the repo and run <code>./Scripts/build-app.sh</code>. Lithium shows up in your menu bar.</li>
+        </ul>
+      </section>
+
+      <p class="project-next"><a class="next-link" href="/work/group-four/">Next: Group Four <span aria-hidden="true">→</span></a></p>
+    </main>
+
+    <nav class="dock" aria-label="Rooms">
+      <ul class="rooms">
+        <li><a class="tab" href="/"><span class="tab-num">00</span><span class="tab-name">Home</span></a></li>
+        <li><a class="tab is-here" href="/work/"><span class="tab-num">01</span><span class="tab-name">Workshop</span></a></li>
+        <li><a class="tab" href="/things/"><span class="tab-num">02</span><span class="tab-name">Stupid Little Things</span></a></li>
+        <li><a class="tab" href="/listening/"><span class="tab-num">03</span><span class="tab-name">Listening</span></a></li>
+        <li><a class="tab" href="/shelf/"><span class="tab-num">04</span><span class="tab-name">Shelf</span></a></li>
+        <li><a class="tab" href="/dogs/"><span class="tab-num">05</span><span class="tab-name">Dogs</span></a></li>
+      </ul>
+    </nav>
+  </body>
+</html>
