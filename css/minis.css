@@ -228,15 +228,73 @@
   }
 }
 
-/* /compute mark on carbon */
+/* SlashCompute: Macs passing work along */
 .mini-slash {
   display: grid;
   place-items: center;
-  background: #141414;
+  background: #10131a;
+  color: #cfd6e6;
 }
-.mini-slash img {
-  width: 42%;
-  height: auto;
+.mini-slash .lan {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 82%;
+}
+.mini-slash .lan::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 30%;
+  height: 2px;
+  background: rgb(255 255 255 / 0.16);
+}
+.mini-slash .mac {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: 20%;
+  font-size: 0.46rem;
+}
+.mini-slash .mac span {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 2px solid #5b6578;
+  border-radius: 3px;
+  background: #1b2130;
+  animation: mini-busy 3.2s steps(1) infinite;
+  animation-delay: var(--d, 0s);
+}
+.mini-slash .packet {
+  position: absolute;
+  top: calc(30% - 3px);
+  left: 8%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff6b2c;
+  animation: mini-packet 3.2s linear infinite;
+}
+@keyframes mini-busy {
+  0%,
+  24% {
+    background: #ff6b2c;
+  }
+  25%,
+  100% {
+    background: #1b2130;
+  }
+}
+@keyframes mini-packet {
+  from {
+    left: 8%;
+  }
+  to {
+    left: 92%;
+  }
 }
 
 /* Empty slot preview */

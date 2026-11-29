@@ -3,200 +3,89 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>/compute · Workshop · Roger Wei</title>
-    <meta name="description" content="/compute pools Macs into one shared machine. Hackathon project, shown in the app’s own interface." />
-    <meta name="theme-color" content="#cfcfcc" />
+    <title>SlashCompute · Workshop · Roger Wei</title>
+    <meta name="description" content="SlashCompute: pool Macs and PCs into one shared LLM. Hackathon project with a demo on this page." />
+    <meta name="theme-color" content="#cff5e1" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/rooms/work.css" />
-    <link rel="stylesheet" href="/css/rooms/slashcompute.css" />
     <script src="/js/config.js" defer></script>
     <script src="/js/chassis.js" defer></script>
+    <script src="/js/demos.js" defer></script>
   </head>
-  <body data-room="work" class="compute-page">
-    <a class="skip" href="#compute-main">Skip to /compute</a>
+  <body data-room="work">
+    <a class="skip" href="#main">Skip to SlashCompute</a>
 
-    <main id="main" class="room compute-room">
-      <header class="compute-bar">
-        <nav aria-label="Breadcrumb">
-          <ol class="compute-crumbs">
-            <li><a href="/work/">Workshop</a></li>
-            <li><span aria-current="page">/compute</span></li>
-          </ol>
-        </nav>
-        <div class="compute-actions">
-          <a class="cp-btn primary" href="https://slashcompute.com">Visit slashcompute.com</a>
-          <a class="cp-btn ghost dark" href="https://github.com/RizzyRoger/SlashCompute">View on GitHub</a>
-        </div>
-      </header>
-
-      <div class="compute-shell" aria-label="/compute">
-        <aside class="cp-side">
-          <div class="cp-brand">
-            <img class="cp-mark" src="/assets/work/slashcompute/logo.png" width="48" height="48" alt="" />
-            <span class="cp-name"><span class="slash">/</span>COMPUTE</span>
-          </div>
-          <p class="cp-tagline">Pooled Macs for everyone</p>
-          <nav class="cp-nav" role="tablist" aria-label="Sections">
-            <button class="cp-nav-item is-on" type="button" role="tab" aria-selected="true" data-sc-tab="contributions"><span class="num">01</span>Contributions</button>
-            <button class="cp-nav-item" type="button" role="tab" aria-selected="false" data-sc-tab="usage"><span class="num">02</span>Usage</button>
-            <button class="cp-nav-item" type="button" role="tab" aria-selected="false" data-sc-tab="grants"><span class="num">03</span>Grants</button>
-            <button class="cp-nav-item" type="button" role="tab" aria-selected="false" data-sc-tab="pool"><span class="num">04</span>Pool</button>
-            <button class="cp-nav-item" type="button" role="tab" aria-selected="false" data-sc-tab="llm"><span class="num">05</span>LLMs</button>
+    <main id="main" class="room project-page">
+      <div class="project-grid">
+        <header class="project-copy">
+          <nav aria-label="Breadcrumb">
+            <ol class="crumbs">
+              <li><a href="/work/">Workshop</a></li>
+              <li><span aria-current="page">SlashCompute</span></li>
+            </ol>
           </nav>
-          <div class="cp-side-status">
-            <div class="cp-side-row"><i class="cp-sq"></i><b>Offline</b></div>
-            <p>No pool running</p>
+          <h1 class="room-title project-title">Slash­Compute</h1>
+          <div class="project-tags-row"><span class="tag is-hack">Hackathon</span></div>
+          <p class="project-lede">A bunch of normal computers, one shared LLM.</p>
+          <p>
+            Apple Silicon Macs and Windows PCs join a pool. The model is split across them layer by layer with llama.cpp RPC, so
+            no one machine has to hold the whole thing. You earn FLOPs for the layers your computer runs.
+          </p>
+          <p>Started as a hackathon project doing pipeline-parallel LoRA fine-tunes across Macs on a LAN.</p>
+          <div class="project-actions">
+            <a class="btn is-fill" href="https://slashcompute.com">Visit slashcompute.com</a>
+            <a class="btn" href="https://github.com/RizzyRoger/SlashCompute-V2">View on GitHub</a>
           </div>
-        </aside>
+        </header>
 
-        <div class="cp-main" id="compute-main">
-          <section class="cp-view is-on" data-sc-view="contributions" aria-labelledby="cp-contributions">
-            <header class="cp-head">
-              <div>
-                <h1 id="cp-contributions">Contributions</h1>
-                <p>Lend part of this Mac to the pool and earn FLOP credits for the work it does.</p>
-              </div>
-              <span class="cp-tag">Not contributing</span>
-            </header>
-            <div class="cp-grid cp-tiles">
-              <article class="cp-card cp-tile"><label>FLOPs given</label><strong>12.40 T</strong><small>sample</small></article>
-              <article class="cp-card cp-tile"><label>Credits earned</label><strong>12.40 T</strong><small>1:1 with FLOPs</small></article>
-              <article class="cp-card cp-tile"><label>To grants</label><strong class="hot">0</strong><small>nothing pledged</small></article>
-              <article class="cp-card cp-tile"><label>Your rank</label><strong>4</strong><small>on this coordinator</small></article>
+        <section class="stage" aria-labelledby="slash-demo-title">
+          <h2 class="sr-only" id="slash-demo-title">SlashCompute demo</h2>
+          <span class="stage-tag" aria-hidden="true">Try it · demo</span>
+          <div class="app sc" data-demo="slashcompute">
+            <div class="sc-lan">
+              <div class="sc-wire" aria-hidden="true"><span class="sc-packet"></span></div>
+              <button type="button" class="sc-node" aria-pressed="true" data-ram="64" data-speed="3">
+                <span class="sc-screen"></span><span class="sc-name">Mac Studio</span><span class="sc-meta">64 GB</span><span class="sc-flops">0 GFLOPs earned</span>
+              </button>
+              <button type="button" class="sc-node" aria-pressed="true" data-ram="16" data-speed="1.2">
+                <span class="sc-screen"></span><span class="sc-name">MacBook Air</span><span class="sc-meta">16 GB</span><span class="sc-flops">0 GFLOPs earned</span>
+              </button>
+              <button type="button" class="sc-node" aria-pressed="true" data-ram="12" data-speed="2">
+                <span class="sc-screen"></span><span class="sc-name">Windows PC</span><span class="sc-meta">12 GB GPU</span><span class="sc-flops">0 GFLOPs earned</span>
+              </button>
+              <button type="button" class="sc-node" aria-pressed="true" data-ram="24" data-speed="1.6">
+                <span class="sc-screen"></span><span class="sc-name">Mac mini</span><span class="sc-meta">24 GB</span><span class="sc-flops">0 GFLOPs earned</span>
+              </button>
             </div>
-            <div class="cp-grid cp-two">
-              <article class="cp-card">
-                <header class="cp-card-head"><h2>Contribute this Mac</h2></header>
-                <div class="cp-state"><i class="cp-sq"></i><b>Not contributing</b></div>
-                <p class="cp-muted">This picture uses sample numbers. It does not talk to a pool.</p>
-                <div class="cp-field">
-                  <div class="cp-field-head"><label>GPU share</label><output>50%</output></div>
-                  <input type="range" min="1" max="100" value="50" style="--pct: 50%" disabled />
-                </div>
-                <div class="cp-field">
-                  <div class="cp-field-head"><label>Memory lent</label><output>Auto</output></div>
-                  <input type="range" min="0" max="12" value="0" style="--pct: 0%" disabled />
-                </div>
-                <button type="button" class="cp-btn primary block" aria-disabled="true">Start contributing</button>
-              </article>
-              <article class="cp-card">
-                <header class="cp-card-head"><h2>Credit split</h2></header>
-                <p class="cp-muted">Choose how much of what you earn goes to community grants.</p>
-                <div class="cp-split">
-                  <div><label>To grants</label><strong class="hot">0%</strong><small>0 FLOPs</small></div>
-                  <div class="right"><label>You keep</label><strong class="sig">100%</strong><small>12.40 TFLOPs</small></div>
-                </div>
-                <input class="split-range" type="range" min="0" max="100" value="0" style="--pct: 0%" disabled aria-label="Share of credits given to grants" />
-                <ul class="cp-terms">
-                  <li>Runs in the background at the GPU share you choose, only while contributing is on.</li>
-                  <li>Only predefined job types run. Nobody can send your Mac arbitrary code.</li>
-                  <li>Every step is metered in FLOPs and spot-checked by other Macs.</li>
-                  <li>Stop whenever you like. The current step finishes, then your Mac is released.</li>
-                </ul>
-              </article>
+            <div class="sc-split" data-sc-split aria-hidden="true"></div>
+            <p class="sc-legend" data-sc-legend aria-live="polite">32 layers, split by memory. Tap a computer to take it out of the pool.</p>
+            <div class="sc-run">
+              <div class="sc-asks">
+                <button type="button" data-sc-ask="0">Explain pipeline parallelism</button>
+                <button type="button" data-sc-ask="1">Three German shepherd traits</button>
+                <button type="button" data-sc-ask="2">A haiku about spare RAM</button>
+              </div>
+              <pre class="sc-out" data-sc-out>Pick a prompt. Each token goes through every computer in the pool.</pre>
+              <div class="sc-stats"><span data-sc-pool></span><span data-sc-tps></span></div>
             </div>
-          </section>
-
-          <section class="cp-view" data-sc-view="usage" hidden>
-            <header class="cp-head">
-              <div>
-                <h1>Usage</h1>
-                <p>Run fine-tunes on the pooled supercomputer, with more memory than any one Mac.</p>
-              </div>
-              <span class="cp-tag ok">Sample</span>
-            </header>
-            <div class="cp-grid cp-tiles">
-              <article class="cp-card cp-tile"><label>Macs online</label><strong>3</strong><small>on the LAN</small></article>
-              <article class="cp-card cp-tile"><label>Compute</label><strong>18.6</strong><small>TFLOPS pooled</small></article>
-              <article class="cp-card cp-tile"><label>Memory</label><strong>48</strong><small>GB unified memory pooled</small></article>
-              <article class="cp-card cp-tile"><label>Jobs</label><strong>1</strong><small>running</small></article>
-            </div>
-            <article class="cp-card">
-              <header class="cp-card-head"><h2>Jobs</h2><span class="cp-tag">1</span></header>
-              <div class="cp-job is-active">
-                <div class="cp-job-top"><b>lora · qwen2.5-7b</b><span class="cp-tag ok">Running</span></div>
-                <div class="cp-bar"><i style="width: 40%"></i></div>
-                <p class="cp-meta">Step 4 / 10 · 2 Macs · sample</p>
-              </div>
-            </article>
-          </section>
-
-          <section class="cp-view" data-sc-view="grants" hidden>
-            <header class="cp-head">
-              <div>
-                <h1>Grants</h1>
-                <p>Community requests for compute. Back a project with your grant credits, or ask for help with yours.</p>
-              </div>
-              <span class="cp-tag">Live</span>
-            </header>
-            <div class="cp-grid cp-three">
-              <article class="cp-card cp-tile"><label>Your grant credits</label><strong class="hot">0</strong><small>nothing set aside</small></article>
-              <article class="cp-card cp-tile"><label>You've pledged</label><strong>0</strong><small>across all grants</small></article>
-              <article class="cp-card cp-tile"><label>Open grants</label><strong>1</strong><small>sample</small></article>
-            </div>
-            <article class="cp-card">
-              <header class="cp-card-head"><h2>Open</h2></header>
-              <h3 class="cp-grant-title">Classroom fine-tunes</h3>
-              <p class="cp-muted">A sample request. Pledges on the real app come out of grant credits.</p>
-              <div class="cp-bar"><i style="width: 22%"></i></div>
-              <p class="cp-meta">66 / 300 TFLOPs</p>
-            </article>
-          </section>
-
-          <section class="cp-view" data-sc-view="pool" hidden>
-            <header class="cp-head">
-              <div>
-                <h1>Pool</h1>
-                <p>Host a pool on this Mac, join one on your network, or connect to a public pool.</p>
-              </div>
-              <div class="cp-seg" aria-hidden="true">
-                <span class="is-on">Host pool</span>
-                <span>Join pool</span>
-                <span>Public pool</span>
-              </div>
-            </header>
-            <div class="cp-grid cp-two">
-              <article class="cp-card">
-                <header class="cp-card-head"><h2>Host a pool</h2></header>
-                <p class="cp-muted">This Mac runs the coordinator. Other Macs join with the address below.</p>
-                <div class="cp-field">
-                  <label>This Mac's address</label>
-                  <div class="cp-addr"><code>192.168.1.20:8765</code></div>
-                </div>
-                <button type="button" class="cp-btn primary block" aria-disabled="true">Start hosting</button>
-              </article>
-              <article class="cp-card">
-                <header class="cp-card-head"><h2>Status</h2></header>
-                <dl class="cp-status">
-                  <dt><i class="cp-sq"></i>Coordinator</dt>
-                  <dd>Offline</dd>
-                  <dt><i class="cp-sq"></i>Macs</dt>
-                  <dd>0</dd>
-                </dl>
-              </article>
-            </div>
-          </section>
-
-          <section class="cp-view" data-sc-view="llm" hidden>
-            <header class="cp-head">
-              <div>
-                <h1>LLMs</h1>
-                <p>Chat with a model too big for any one Mac. llama.cpp splits its layers across the pool.</p>
-              </div>
-              <span class="cp-tag">Offline</span>
-            </header>
-            <div class="cp-grid cp-tiles">
-              <article class="cp-card cp-tile"><label>Models</label><strong>0</strong><small>ready to chat</small></article>
-              <article class="cp-card cp-tile"><label>Macs serving</label><strong>0</strong><small>running llama.cpp</small></article>
-            </div>
-            <article class="cp-card">
-              <header class="cp-card-head"><h2>Chat</h2></header>
-              <p class="cp-muted">Nothing is loaded. On a live pool, layers hop machine to machine for each token.</p>
-            </article>
-          </section>
-        </div>
+          </div>
+          <p class="stage-note">Fake pool. Speeds and FLOPs are made up for the demo, not real benchmarks.</p>
+        </section>
       </div>
+
+      <section class="project-more" aria-labelledby="slash-how">
+        <h2 id="slash-how">How the pool works</h2>
+        <ul class="facts">
+          <li>Layers get divided by how much memory each machine brings.</li>
+          <li>For each token, activations hop machine to machine over the network through llama.cpp's RPC backend.</li>
+          <li>Apple Silicon Macs and Windows PCs can sit in the same pool.</li>
+          <li>Each computer earns FLOPs for the layers it ran.</li>
+        </ul>
+      </section>
+
+      <p class="project-next"><a class="next-link" href="/work/cancer-support/">Next: AI cancer support <span aria-hidden="true">→</span></a></p>
     </main>
 
     <nav class="dock" aria-label="Rooms">
@@ -209,27 +98,5 @@
         <li><a class="tab" href="/dogs/"><span class="tab-num">05</span><span class="tab-name">Dogs</span></a></li>
       </ul>
     </nav>
-
-    <script>
-      (function () {
-        var tabs = document.querySelectorAll("[data-sc-tab]");
-        var views = document.querySelectorAll("[data-sc-view]");
-        tabs.forEach(function (tab) {
-          tab.addEventListener("click", function () {
-            var id = tab.getAttribute("data-sc-tab");
-            tabs.forEach(function (other) {
-              var on = other === tab;
-              other.classList.toggle("is-on", on);
-              other.setAttribute("aria-selected", on ? "true" : "false");
-            });
-            views.forEach(function (view) {
-              var on = view.getAttribute("data-sc-view") === id;
-              view.classList.toggle("is-on", on);
-              view.hidden = !on;
-            });
-          });
-        });
-      })();
-    </script>
   </body>
 </html>
