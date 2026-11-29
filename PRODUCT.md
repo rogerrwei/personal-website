@@ -47,7 +47,7 @@ Static files in this repo. Live site: https://iamroger.space. Marvin also has a 
 - Pages: `index.html`, `work/` (index plus `marvin/`, `lithium/`, `group-four/`, `slashcompute/`, `cancer-support/`), `things/`, `listening/`, `shelf/`, `dogs/`
 - Styles: `css/base.css` (tokens, dock, shared parts), `css/minis.css`, `css/rooms/*.css`. Scripts: `js/chassis.js`, `js/rooms.js`, `js/demos.js`
 - Album covers in `assets/albums/` with `data/albums.json`; book covers `assets/book-1` to `book-5`
-- No dog photos yet, no cancer-support write-up yet, no recorded demo clips
+- No dog photos yet, no recorded demo clips. Cancer support has a product screenshot on its Workshop page.
 - Do not invent testimonials, metrics, or download numbers
 
 ## Product Principles
