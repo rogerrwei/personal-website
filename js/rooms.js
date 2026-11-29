@@ -86,98 +86,22 @@
     });
   }
 
-  /* Listening: turntable follows Spotify; recent list + Apple/iTunes samples */
+  /* Listening: turntable + five recent; click platter to play/stop sample */
 
   var previewAudio = document.querySelector("[data-preview-audio]");
-  var previewBtn = null;
-
-  function stopPreview() {
-    if (!previewAudio) return;
-    previewAudio.pause();
-    previewAudio.removeAttribute("src");
-    previewAudio.load();
-    if (previewBtn) {
-      previewBtn.textContent = previewBtn.getAttribute("data-idle") || "Play 30s sample";
-      previewBtn = null;
-    }
-  }
-
-  function togglePreview(btn, url) {
-    if (!previewAudio || !url) return;
-    if (previewBtn === btn && !previewAudio.paused) {
-      stopPreview();
-      return;
-    }
-    stopPreview();
-    previewBtn = btn;
-    btn.setAttribute("data-idle", btn.textContent);
-    btn.textContent = "Stop sample";
-    previewAudio.src = url;
-    previewAudio.play().catch(stopPreview);
-  }
-
-  if (previewAudio) {
-    previewAudio.addEventListener("ended", stopPreview);
-  }
-
   var deck = document.querySelector("[data-deck]");
-  if (deck) {
-    var dLabel = deck.querySelector("[data-deck-label]");
-    var dTitle = deck.querySelector("[data-deck-title]");
-    var dArtist = deck.querySelector("[data-deck-artist]");
-    var dArt = deck.querySelector("[data-deck-art]");
-    var dOpen = deck.querySelector("[data-deck-open]");
-    var dApple = deck.querySelector("[data-deck-apple]");
-    var dPreview = deck.querySelector("[data-deck-preview]");
-
-    var paintDeck = function (live) {
-      if (!live || !live.title) return;
-      var extra = live.album && live.album !== live.title ? " · " + live.album : "";
-      dLabel.textContent = live.label || (live.isPlaying ? "Playing on Spotify now" : "Last played on Spotify");
-      dTitle.textContent = live.title;
-      dArtist.textContent = (live.artist || "") + extra;
-      if (live.art && dArt.getAttribute("src") !== live.art) dArt.setAttribute("src", live.art);
-      dOpen.hidden = !live.url;
-      if (live.url) dOpen.href = live.url;
-      if (dApple) {
-        dApple.hidden = !live.appleUrl;
-        if (live.appleUrl) dApple.href = live.appleUrl;
-      }
-      if (dPreview) {
-        dPreview.hidden = !live.previewUrl;
-        dPreview.onclick = live.previewUrl
-          ? function () {
-              togglePreview(dPreview, live.previewUrl);
-            }
-          : null;
-      }
-      deck.classList.toggle("is-spinning", live.mode === "playing" || !!live.isPlaying);
-
-      if (!live.previewUrl && live.mode !== "crate") {
-        fillAppleSample(live).then(function () {
-          if (dPreview && live.previewUrl) {
-            dPreview.hidden = false;
-            dPreview.onclick = function () {
-              togglePreview(dPreview, live.previewUrl);
-            };
-          }
-          if (dApple && live.appleUrl) {
-            dApple.hidden = false;
-            dApple.href = live.appleUrl;
-          }
-        });
-      }
-    };
-
-    document.addEventListener("np:update", function (e) {
-      paintDeck(e.detail);
-    });
-    if (window.siteNowPlaying && window.siteNowPlaying()) paintDeck(window.siteNowPlaying());
-  }
+  var recentList = document.querySelector("[data-recent]");
+  var deckTrack = null;
+  var liveSpotify = null;
+  var manualPick = false;
+  var samplePlaying = false;
+  var sampleLookup = null;
 
   function itunesLookup(title, artist) {
     var term = encodeURIComponent([artist, title].filter(Boolean).join(" "));
-    return fetch("https://itunes.apple.com/search?term=" + term + "&media=music&entity=song&limit=5")
+    return fetch(
+      "https://itunes.apple.com/search?term=" + term + "&media=music&entity=song&limit=5&country=US"
+    )
       .then(function (r) {
         return r.ok ? r.json() : { results: [] };
       })
@@ -207,14 +131,186 @@
 
   function fillAppleSample(track) {
     if (!track || !track.title || track.previewUrl) return Promise.resolve(track);
-    return itunesLookup(track.title, track.artist).then(function (sample) {
+    if (track._samplePromise) return track._samplePromise;
+    track._samplePromise = itunesLookup(track.title, track.artist).then(function (sample) {
       track.previewUrl = sample.previewUrl;
       track.appleUrl = sample.appleUrl;
       return track;
     });
+    return track._samplePromise;
   }
 
-  var recentList = document.querySelector("[data-recent]");
+  function stopSample() {
+    samplePlaying = false;
+    if (previewAudio) {
+      previewAudio.pause();
+      previewAudio.removeAttribute("src");
+      previewAudio.load();
+    }
+    if (deck) {
+      deck.classList.remove("is-sampling");
+      var playBtn = deck.querySelector("[data-deck-play]");
+      if (playBtn) {
+        playBtn.setAttribute("aria-pressed", "false");
+        playBtn.setAttribute(
+          "aria-label",
+          deckTrack && deckTrack.previewUrl
+            ? "Play a short sample of " + (deckTrack.title || "this track")
+            : "Play or stop a short sample"
+        );
+      }
+      syncDeckSpin();
+    }
+  }
+
+  function syncDeckSpin() {
+    if (!deck) return;
+    var liveSpin =
+      !manualPick && liveSpotify && (liveSpotify.mode === "playing" || liveSpotify.isPlaying);
+    deck.classList.toggle("is-spinning", samplePlaying || !!liveSpin);
+  }
+
+  function paintDeck(track, opts) {
+    if (!deck || !track || !track.title) return;
+    opts = opts || {};
+    deckTrack = track;
+    var dLabel = deck.querySelector("[data-deck-label]");
+    var dTitle = deck.querySelector("[data-deck-title]");
+    var dArtist = deck.querySelector("[data-deck-artist]");
+    var dArt = deck.querySelector("[data-deck-art]");
+    var playBtn = deck.querySelector("[data-deck-play]");
+    var extra = track.album && track.album !== track.title ? " · " + track.album : "";
+    if (dLabel) {
+      dLabel.textContent =
+        track.label ||
+        (opts.fromRecent
+          ? "From recent listens"
+          : track.isPlaying
+            ? "Playing on Spotify now"
+            : "Last played on Spotify");
+    }
+    if (dTitle) dTitle.textContent = track.title;
+    if (dArtist) dArtist.textContent = (track.artist || "") + extra;
+    if (dArt && track.art && dArt.getAttribute("src") !== track.art) {
+      dArt.setAttribute("src", track.art);
+    }
+    if (playBtn) {
+      playBtn.disabled = false;
+      playBtn.setAttribute(
+        "aria-label",
+        "Play a short sample of " + (track.title || "this track")
+      );
+    }
+    syncDeckSpin();
+    if (!track.previewUrl && track.mode !== "crate") {
+      var token = track;
+      sampleLookup = token;
+      fillAppleSample(track).then(function () {
+        if (sampleLookup !== token || deckTrack !== track) return;
+        if (playBtn && track.previewUrl) {
+          playBtn.setAttribute(
+            "aria-label",
+            "Play a short sample of " + (track.title || "this track")
+          );
+        }
+      });
+    }
+  }
+
+  function selectRecent(track) {
+    stopSample();
+    manualPick = true;
+    paintDeck(
+      {
+        title: track.title,
+        artist: track.artist,
+        album: track.album,
+        art: track.art,
+        url: track.url,
+        previewUrl: track.previewUrl || "",
+        appleUrl: track.appleUrl || "",
+        label: "From recent listens",
+        isPlaying: false
+      },
+      { fromRecent: true }
+    );
+    if (recentList) {
+      recentList.querySelectorAll(".recent-item").forEach(function (li) {
+        li.classList.toggle("is-selected", li._track === track);
+      });
+    }
+  }
+
+  function toggleDeckSample() {
+    if (!previewAudio || !deckTrack || deckTrack.mode === "crate") return;
+    if (samplePlaying) {
+      stopSample();
+      return;
+    }
+    var play = function () {
+      if (!deckTrack.previewUrl) return;
+      samplePlaying = true;
+      previewAudio.src = deckTrack.previewUrl;
+      previewAudio.play().catch(stopSample);
+      deck.classList.add("is-sampling");
+      syncDeckSpin();
+      var playBtn = deck.querySelector("[data-deck-play]");
+      if (playBtn) {
+        playBtn.setAttribute("aria-pressed", "true");
+        playBtn.setAttribute(
+          "aria-label",
+          "Stop sample of " + (deckTrack.title || "this track")
+        );
+      }
+    };
+    if (deckTrack.previewUrl) play();
+    else {
+      fillAppleSample(deckTrack).then(function () {
+        if (deckTrack.previewUrl) play();
+      });
+    }
+  }
+
+  if (previewAudio) {
+    previewAudio.addEventListener("ended", stopSample);
+  }
+
+  if (deck) {
+    var playBtn = deck.querySelector("[data-deck-play]");
+    if (playBtn) playBtn.addEventListener("click", toggleDeckSample);
+
+    document.addEventListener("np:update", function (e) {
+      var live = e.detail;
+      if (!live || !live.title) return;
+      var prev = liveSpotify;
+      liveSpotify = live;
+      var liveChanged =
+        !prev ||
+        prev.title !== live.title ||
+        prev.artist !== live.artist ||
+        !!prev.isPlaying !== !!live.isPlaying;
+      if (!manualPick || (liveChanged && live.isPlaying)) {
+        manualPick = false;
+        if (recentList) {
+          recentList.querySelectorAll(".recent-item.is-selected").forEach(function (li) {
+            li.classList.remove("is-selected");
+          });
+        }
+        if (!samplePlaying) paintDeck(live);
+        else {
+          deckTrack = live;
+          syncDeckSpin();
+        }
+      } else {
+        syncDeckSpin();
+      }
+    });
+    if (window.siteNowPlaying && window.siteNowPlaying()) {
+      liveSpotify = window.siteNowPlaying();
+      paintDeck(liveSpotify);
+    }
+  }
+
   if (recentList) {
     var paintRecent = function (tracks) {
       recentList.textContent = "";
@@ -222,8 +318,20 @@
         recentList.appendChild(el("li", "recent-empty", "No recent listens yet."));
         return;
       }
-      tracks.forEach(function (t) {
+      tracks.slice(0, 5).forEach(function (t) {
         var li = el("li", "recent-item");
+        li._track = t;
+        li.tabIndex = 0;
+        li.setAttribute("role", "button");
+        li.setAttribute("aria-label", "Put " + (t.title || "track") + " on the turntable");
+        if (
+          manualPick &&
+          deckTrack &&
+          deckTrack.title === t.title &&
+          deckTrack.artist === t.artist
+        ) {
+          li.classList.add("is-selected");
+        }
         var art = el("img", "recent-art");
         art.src = t.art || "";
         art.alt = "";
@@ -234,41 +342,18 @@
         body.appendChild(el("strong", null, t.title || "Untitled"));
         body.appendChild(el("span", null, t.artist || ""));
         if (t.album) body.appendChild(el("em", null, t.album));
-        var actions = el("div", "recent-actions");
-        var play = el("button", "recent-play", "Play sample");
-        play.type = "button";
-        play.hidden = !t.previewUrl;
-        play.addEventListener("click", function () {
-          togglePreview(play, t.previewUrl);
-        });
-        actions.appendChild(play);
-        if (t.url) {
-          var spot = el("a", null, "Spotify");
-          spot.href = t.url;
-          spot.rel = "noopener";
-          actions.appendChild(spot);
-        }
-        var apple = el("a", null, "Apple");
-        apple.hidden = !t.appleUrl;
-        if (t.appleUrl) apple.href = t.appleUrl;
-        apple.rel = "noopener";
-        actions.appendChild(apple);
         li.appendChild(art);
         li.appendChild(body);
-        li.appendChild(actions);
+        li.addEventListener("click", function () {
+          selectRecent(t);
+        });
+        li.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            selectRecent(t);
+          }
+        });
         recentList.appendChild(li);
-
-        if (!t.previewUrl) {
-          fillAppleSample(t).then(function () {
-            if (t.previewUrl) {
-              play.hidden = false;
-            }
-            if (t.appleUrl) {
-              apple.hidden = false;
-              apple.href = t.appleUrl;
-            }
-          });
-        }
       });
     };
 

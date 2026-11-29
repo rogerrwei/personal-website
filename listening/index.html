@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Listening room · Roger Wei</title>
-    <meta name="description" content="What's on Spotify right now, recent listens, and a short Apple Music sample when one exists." />
+    <meta name="description" content="What's on Spotify right now, recent listens, and a short sample on the turntable." />
     <meta name="theme-color" content="#2a0f2e" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="preload" href="/assets/fonts/anybody-upright.woff2" as="font" type="font/woff2" crossorigin />
@@ -29,7 +29,7 @@
 
       <div class="listen-grid">
         <section class="deck" data-deck data-np-state="crate" aria-labelledby="deck-title">
-          <div class="turntable" aria-hidden="true">
+          <button type="button" class="turntable" data-deck-play aria-pressed="false" aria-label="Play or stop a short sample">
             <div class="platter">
               <div class="record">
                 <img class="record-label" data-deck-art src="/assets/albums/in-rainbows.webp" alt="" width="600" height="600" />
@@ -43,23 +43,17 @@
               <path d="M13 176 L27 184 L21 196 L7 188 Z" fill="#2b2b2b" />
             </svg>
             <span class="deck-knobs"><b></b><i></i></span>
-          </div>
+          </button>
           <div class="deck-text">
             <h2 class="deck-title" id="deck-title" data-deck-title>Waiting on Spotify</h2>
             <p class="deck-artist" data-deck-artist></p>
             <div class="deck-meter" data-np="meter" hidden><span data-np="progress"></span></div>
             <p class="deck-label" data-deck-label>Nothing yet</p>
-            <p class="deck-links">
-              <button type="button" class="btn is-fill" data-deck-preview hidden>Play 30s sample</button>
-              <a data-deck-open href="https://open.spotify.com" hidden>Open in Spotify</a>
-              <a data-deck-apple href="https://music.apple.com" hidden>Apple Music</a>
-            </p>
           </div>
         </section>
 
         <section class="recent-wrap" aria-labelledby="recent-title">
           <h2 id="recent-title">Recently played</h2>
-          <p class="recent-note">From Spotify. Hit play for a short Apple Music sample when one exists.</p>
           <ol class="recent" data-recent aria-live="polite">
             <li class="recent-empty">Loading recent listens…</li>
           </ol>

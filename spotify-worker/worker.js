@@ -1,15 +1,14 @@
 // Cloudflare Pages Function: GET /now-playing
-// Returns what's playing (or last played), a short Apple/iTunes preview when we can
-// find one, and the recent listens list for the listening room.
+// Returns what's playing (or last played) plus recent listens.
+// Apple/iTunes samples are filled client-side so this stays fast.
 
 const TOKEN_URL = "https://accounts.spotify.com/api/token";
 const NOW_URL =
   "https://api.spotify.com/v1/me/player/currently-playing?additional_types=track,episode";
-const RECENT_URL = "https://api.spotify.com/v1/me/player/recently-played?limit=12";
+const RECENT_URL = "https://api.spotify.com/v1/me/player/recently-played?limit=5";
 const CACHE_SECONDS = 15;
 
 let token = null;
-const itunesCache = new Map();
 
 async function accessToken(env) {
   if (token && token.expires > Date.now() + 30_000) return token.value;
@@ -50,68 +49,15 @@ function describe(item, { isPlaying, progressMs, playedAt }) {
   };
 }
 
-function norm(s) {
-  return (s || "")
-    .toLowerCase()
-    .replace(/\(.*?\)|\[.*?\]/g, " ")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-async function itunesPreview(title, artist) {
-  if (!title) return { previewUrl: "", appleUrl: "" };
-  const key = norm(artist) + "|" + norm(title);
-  if (itunesCache.has(key)) return itunesCache.get(key);
-
-  // iTunes Search is free and returns a ~30s previewUrl. Cloudflare often cannot
-  // reach Apple; the site also fills samples client-side when these come back empty.
-  const term = encodeURIComponent([artist, title].filter(Boolean).join(" "));
-  const url = `https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=5&country=US`;
-  try {
-    const res = await fetch(url, {
-      headers: {
-        Accept: "application/json",
-        "User-Agent":
-          "Mozilla/5.0 (compatible; iamroger.space/1.0; +https://iamroger.space)",
-      },
-    });
-    if (!res.ok) throw new Error("itunes " + res.status);
-    const data = await res.json();
-    const wantTitle = norm(title);
-    const wantArtist = norm(artist);
-    const results = data.results || [];
-    let best = results[0] || null;
-    for (const r of results) {
-      const t = norm(r.trackName);
-      const a = norm(r.artistName);
-      if (t === wantTitle && (!wantArtist || a.includes(wantArtist) || wantArtist.includes(a))) {
-        best = r;
-        break;
-      }
-    }
-    const out = {
-      previewUrl: best?.previewUrl || "",
-      appleUrl: best?.trackViewUrl || "",
-    };
-    // Only cache hits so empty CF→Apple failures can retry next isolate.
-    if (out.previewUrl || out.appleUrl) itunesCache.set(key, out);
-    return out;
-  } catch {
-    return { previewUrl: "", appleUrl: "" };
-  }
-}
-
-async function withPreview(track) {
-  if (!track) return track;
-  const sample = await itunesPreview(track.title, track.artist);
-  return { ...track, ...sample };
-}
-
 async function listeningPayload(env) {
   const auth = { Authorization: `Bearer ${await accessToken(env)}` };
   let current = null;
 
-  const now = await fetch(NOW_URL, { headers: auth });
+  const [now, recentRes] = await Promise.all([
+    fetch(NOW_URL, { headers: auth }),
+    fetch(RECENT_URL, { headers: auth }),
+  ]);
+
   if (now.status === 200) {
     const data = await now.json();
     const track = describe(data.item, {
@@ -123,24 +69,18 @@ async function listeningPayload(env) {
     throw new Error(`Spotify currently-playing failed: ${now.status}`);
   }
 
-  const recentRes = await fetch(RECENT_URL, { headers: auth });
   if (!recentRes.ok) throw new Error(`Spotify recently-played failed: ${recentRes.status}`);
   const recentData = await recentRes.json();
-  const recentRaw = (recentData.items || [])
+  const recent = (recentData.items || [])
     .map((row) => describe(row.track, { isPlaying: false, playedAt: row.played_at }))
     .filter(Boolean);
 
-  if (!current && recentRaw[0]) {
-    current = { ...recentRaw[0], isPlaying: false };
+  if (!current && recent[0]) {
+    current = { ...recent[0], isPlaying: false };
   }
 
-  const [currentWithPreview, ...recent] = await Promise.all([
-    withPreview(current),
-    ...recentRaw.map((t) => withPreview(t)),
-  ]);
-
   return {
-    ...(currentWithPreview || { isPlaying: false }),
+    ...(current || { isPlaying: false }),
     recent,
   };
 }
