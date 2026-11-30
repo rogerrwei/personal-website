@@ -228,7 +228,7 @@
         url: track.url,
         previewUrl: track.previewUrl || "",
         appleUrl: track.appleUrl || "",
-        label: "From recent listens",
+        label: track.label || "From recent listens",
         isPlaying: false
       },
       { fromCrate: true }

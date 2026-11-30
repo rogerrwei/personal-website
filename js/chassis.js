@@ -269,7 +269,9 @@
           durationMs: d.durationMs || 0
         });
       })
-      .catch(fromCrate);
+      .catch(function () {
+        // Keep the songs already on screen. Album covers are only used when no worker is configured.
+      });
   }
 
   function schedule() {

@@ -1,14 +1,30 @@
 // Cloudflare Pages Function: GET /now-playing
 // Returns what's playing (or last played) plus recent listens.
-// Apple/iTunes samples are filled client-side so this stays fast.
+// One successful list is shared for 60 seconds. A rate limit serves the previous list.
 
 const TOKEN_URL = "https://accounts.spotify.com/api/token";
 const NOW_URL =
   "https://api.spotify.com/v1/me/player/currently-playing?additional_types=track,episode";
 const RECENT_URL = "https://api.spotify.com/v1/me/player/recently-played?limit=5";
-const CACHE_SECONDS = 15;
+const CACHE_SECONDS = 60;
+const LAST_GOOD_SECONDS = 6 * 60 * 60;
 
 let token = null;
+let lastGood = null;
+let inflight = null;
+let backoffUntil = 0;
+
+class SpotifyLimit extends Error {
+  constructor(seconds) {
+    super("Spotify rate limited");
+    this.retryAfter = seconds;
+  }
+}
+
+function retryAfterSeconds(res) {
+  const n = parseInt(res.headers.get("Retry-After") || "", 10);
+  return Number.isFinite(n) && n > 0 ? n : CACHE_SECONDS;
+}
 
 async function accessToken(env) {
   if (token && token.expires > Date.now() + 30_000) return token.value;
@@ -49,6 +65,14 @@ function describe(item, { isPlaying, progressMs, playedAt }) {
   };
 }
 
+function songList(body) {
+  try {
+    const data = JSON.parse(body);
+    if (data && !data.error && (data.title || (Array.isArray(data.recent) && data.recent.length))) return body;
+  } catch (e) {}
+  return null;
+}
+
 async function listeningPayload(env) {
   const auth = { Authorization: `Bearer ${await accessToken(env)}` };
   let current = null;
@@ -57,6 +81,11 @@ async function listeningPayload(env) {
     fetch(NOW_URL, { headers: auth }),
     fetch(RECENT_URL, { headers: auth }),
   ]);
+
+  const waits = [];
+  if (now.status === 429) waits.push(retryAfterSeconds(now));
+  if (recentRes.status === 429) waits.push(retryAfterSeconds(recentRes));
+  if (waits.length) throw new SpotifyLimit(Math.max(...waits));
 
   if (now.status === 200) {
     const data = await now.json();
@@ -85,6 +114,38 @@ async function listeningPayload(env) {
   };
 }
 
+function loadListening(env) {
+  const nowMs = Date.now();
+  if (lastGood && nowMs < lastGood.freshUntil) {
+    return Promise.resolve({ body: lastGood.body, fresh: true });
+  }
+  if (nowMs < backoffUntil) {
+    const retryAfter = Math.max(1, Math.ceil((backoffUntil - nowMs) / 1000));
+    if (lastGood) return Promise.resolve({ body: lastGood.body, fresh: false, retryAfter });
+    return Promise.reject(new SpotifyLimit(retryAfter));
+  }
+  if (inflight) return inflight;
+  inflight = listeningPayload(env)
+    .then((payload) => {
+      const body = JSON.stringify(payload);
+      if (songList(body)) {
+        lastGood = { body, freshUntil: Date.now() + CACHE_SECONDS * 1000 };
+      }
+      backoffUntil = 0;
+      return { body, fresh: true };
+    })
+    .catch((err) => {
+      const wait = err.retryAfter || CACHE_SECONDS;
+      backoffUntil = Date.now() + wait * 1000;
+      if (lastGood) return { body: lastGood.body, fresh: false, retryAfter: wait };
+      throw err;
+    })
+    .finally(() => {
+      inflight = null;
+    });
+  return inflight;
+}
+
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
   const allowed = (
@@ -96,6 +157,22 @@ function corsHeaders(request, env) {
   const headers = { "Access-Control-Allow-Methods": "GET, OPTIONS", Vary: "Origin" };
   if (allowed.includes(origin)) headers["Access-Control-Allow-Origin"] = origin;
   return headers;
+}
+
+async function readSongs(cache, key) {
+  const res = await cache.match(key);
+  if (!res) return null;
+  return songList(await res.text());
+}
+
+function jsonResponse(body, cors, cacheControl) {
+  return new Response(body, {
+    headers: {
+      ...cors,
+      "Content-Type": "application/json",
+      "Cache-Control": cacheControl,
+    },
+  });
 }
 
 export default {
@@ -112,34 +189,48 @@ export default {
 
   const url = new URL(request.url);
   const cache = caches.default;
-  const key = new Request(`${url.origin}/now-playing`);
-  let body = await cache.match(key).then((r) => (r ? r.text() : null));
+  const freshKey = new Request(`${url.origin}/now-playing`);
+  const lastKey = new Request(`${url.origin}/now-playing-last`);
+  const holdKey = new Request(`${url.origin}/now-playing-hold`);
 
-  if (!body) {
-    try {
-      body = JSON.stringify(await listeningPayload(env));
-    } catch (err) {
-      return new Response(JSON.stringify({ error: String(err.message || err) }), {
-        status: 502,
-        headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
-      });
-    }
-    waitUntil(
-      cache.put(
-        key,
-        new Response(body, {
-          headers: { "Cache-Control": `public, max-age=${CACHE_SECONDS}` },
-        })
-      )
-    );
+  const fresh = await readSongs(cache, freshKey);
+  if (fresh) return jsonResponse(fresh, cors, `public, max-age=${CACHE_SECONDS}`);
+
+  const held = await cache.match(holdKey);
+  const last = await readSongs(cache, lastKey);
+  if (held && last) return jsonResponse(last, cors, `public, max-age=${CACHE_SECONDS}`);
+  if (held) {
+    return new Response(JSON.stringify({ error: "Spotify rate limited" }), {
+      status: 502,
+      headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
   }
 
-  return new Response(body, {
-    headers: {
-      ...cors,
-      "Content-Type": "application/json",
-      "Cache-Control": `public, max-age=${CACHE_SECONDS}`,
-    },
-  });
+  try {
+    const result = await loadListening(env);
+    const songs = songList(result.body);
+    if (!songs) throw new Error("Spotify returned no songs");
+    if (result.fresh) {
+      const freshCache = `public, max-age=${CACHE_SECONDS}`;
+      waitUntil(cache.put(freshKey, new Response(songs, { headers: { "Cache-Control": freshCache } })));
+      waitUntil(
+        cache.put(lastKey, new Response(songs, { headers: { "Cache-Control": `public, max-age=${LAST_GOOD_SECONDS}` } }))
+      );
+      return jsonResponse(songs, cors, freshCache);
+    }
+    const hold = result.retryAfter || CACHE_SECONDS;
+    waitUntil(cache.put(holdKey, new Response("1", { headers: { "Cache-Control": `public, max-age=${hold}` } })));
+    return jsonResponse(songs, cors, `public, max-age=${hold}`);
+  } catch (err) {
+    const hold = err.retryAfter || CACHE_SECONDS;
+    if (err.retryAfter) {
+      waitUntil(cache.put(holdKey, new Response("1", { headers: { "Cache-Control": `public, max-age=${hold}` } })));
+    }
+    if (last) return jsonResponse(last, cors, `public, max-age=${CACHE_SECONDS}`);
+    return new Response(JSON.stringify({ error: String(err.message || err) }), {
+      status: 502,
+      headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
 }
 };
