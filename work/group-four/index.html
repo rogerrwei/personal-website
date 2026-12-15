@@ -33,7 +33,7 @@
             them by what they're about, so your bio notes and the Khan Academy video for them land in the same group.
           </p>
           <div class="project-actions">
-            <a class="btn is-fill" href="/work/group-four/Group-Four-Install.zip" download>Install for Chrome</a>
+            <a class="btn is-fill" href="#group-install">Install for Chrome</a>
             <a class="btn" href="https://github.com/RizzyRoger/Group-4">View on GitHub</a>
           </div>
         </header>
@@ -64,10 +64,26 @@
       <section class="project-more" id="group-install" aria-labelledby="group-install-title">
         <h2 id="group-install-title">How to install</h2>
         <ol class="facts">
-          <li>Download Install for Chrome and unzip it.</li>
-          <li>Double-click Install Group Four. If macOS asks, right-click it and choose Open.</li>
+          <li>Open Terminal.</li>
+          <li>
+            Paste this and press Return.
+            <p><code id="install-cmd">curl -fsSL https://iamroger.space/work/group-four/install.sh | bash</code></p>
+            <button type="button" class="btn is-fill" id="copy-install">Copy command</button>
+          </li>
           <li>Click the Group Four icon. The tabs in that window get grouped. No API key.</li>
         </ol>
+        <script>
+          document.querySelector("#copy-install").addEventListener("click", async function () {
+            const cmd = document.querySelector("#install-cmd").textContent;
+            const button = document.querySelector("#copy-install");
+            try {
+              await navigator.clipboard.writeText(cmd);
+              button.textContent = "Copied";
+            } catch (error) {
+              button.textContent = "Select the command and copy it";
+            }
+          });
+        </script>
       </section>
 
       <p class="project-next"><a class="next-link" href="/work/slashcompute/">Next: SlashCompute <span aria-hidden="true">→</span></a></p>
